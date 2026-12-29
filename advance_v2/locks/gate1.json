@@ -1,0 +1,7 @@
+{
+  "eligible_scope": "DocHighlight TRAIN internal and synthetic VAL only",
+  "protocol": "6eccbd7e115830b4d7568093d3f9db10acab2b7e6f390eae9d248db5d068de0c",
+  "readers": "a917555965eb93fd593d492a7fff8ff275e75d2bb473ed3ddb9e383f581de27f",
+  "split": "c3bf28a3f7b5756ac3f707c5316c441a8b2fb06a9b98b89e168758b0d602acae",
+  "status": "PASS"
+}

@@ -41,6 +41,10 @@ def build():
     if (G/'training.jsonl').exists():
         for r in map(json.loads,(G/'training.jsonl').read_text().splitlines()):
             runs.append(dict(phase='fit',arm=r['arm'],reader='',seed=r['seed'],dataset='DocHighlight TRAIN',n=r.get('steps',0),result=r['status'],source='logs/training.jsonl'))
+    from rg_mechanism import build as mechanism
+    mechanism()
+    if (T/"reflected_Tess_3.csv").exists():
+        runs.append(dict(phase="post hoc optical diagnosis",arm="Input_reflected_L3",reader="Tess",seed=710291,dataset="Synth VAL",n=2400,result="COMPLETE_NO_SELECTION",source="metrics/reflected_Tess_3.csv"))
     from rg_image_stats import summarize
     for r in summarize():
         runs.append(dict(phase='image diagnostic',arm=r['arm'],reader='',seed=r['seed'],dataset='DocHighlight VAL',n=r['n'],result='PSNR_SSIM_ONLY',source=f"metrics/image_{r['arm']}_{r['seed']}.csv"))
@@ -49,6 +53,10 @@ def build():
         runs.append(dict(phase='validation',arm=q['arm'],reader='both',seed=q['seed'],dataset='DocHighlight VAL',n=q['docs'],result='IMAGE_COMPLETE',source='metrics/real_'+q['arm']+'_'+str(q['seed'])+'.csv'))
     for q in synthetic:
         runs.append(dict(phase='validation',arm=q['arm'],reader=q['reader'],seed=q['seed'],dataset='Synth VAL',n=q['n'],result='EXACT_COMPLETE',source='metrics/exact_summary.csv'))
+    from rg_ocr_stats import estimates
+    estimates()
+    for r in timing:
+        runs.append(dict(phase='latency',arm=r['arm'],reader='',seed=r['seed'],dataset='VAL '+r['long_edge']+'px',n=5,result='CPU_ONLY',source=f"metrics/bench_{r['arm']}_{r['seed']}.csv"))
     if (G/'runs_extra.csv').is_file():runs+=read(G/'runs_extra.csv')
     save(A/'ALL_DEV_RUNS.csv',runs)
     print(len(runs),'runs and',len(effects),'paired severity intervals')

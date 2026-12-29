@@ -22,7 +22,9 @@ def feature_edges(ids):
     @lru_cache(None)
     def get(i):
         with np.load(paths[i],allow_pickle=False) as f:return f['xy'],f['des']
-    for i,j in sorted(candidates):
+    print(stamp(),'SIFT proposals',len(candidates),flush=True)
+    for count,(i,j) in enumerate(sorted(candidates)):
+        if count%1000==0:print(stamp(),'SIFT index',count,flush=True)
         p,d=get(i);q,e=get(j)
         if min(len(d),len(e))<8:continue
         good=[m for m,n in cv.BFMatcher().knnMatch(d,e,k=2) if m.distance<.72*n.distance]

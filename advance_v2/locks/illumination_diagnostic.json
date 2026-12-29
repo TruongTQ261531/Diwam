@@ -1,0 +1,10 @@
+{
+  "protocol": "6eccbd7e115830b4d7568093d3f9db10acab2b7e6f390eae9d248db5d068de0c",
+  "scope": "Post hoc input-only diagnosis. No use in model ranking, tuning, calibration, pivot or confirmation.",
+  "motivation": "After reviewing Tesseract input L3 we counted 448 EN and 46 ZH blanks. EN always occupies the left column and ZH the right. Reader, language, column, clipping and shadow strength are confounded.",
+  "reader": "Tess",
+  "level": 3,
+  "roster": "All 120 existing VAL pages, exactly the same 2400 fields in the same order",
+  "counterfactual": "Flip each input horizontally before applying the frozen L3 operator, then flip back before OCR. This reflects illumination and noise while preserving the readable text orientation.",
+  "analysis": "Within each language compute change in blank percentage and CER, reflected minus original, 10000 paired page bootstrap replicates. Report both signs. Do not change the original images, measurement grid, operating point or TEST."
+}

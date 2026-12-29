@@ -49,8 +49,11 @@ def architecture():
     ax.text(70,8.2,'VAL calibration',color=C[1],fontsize=7.8)
     done(f,'fig1_architecture_rgdipr','D denotes the dual-path image. The gate receives field deviations and background headroom. No OCR runs during inference.')
 def mechanism():
-    f=setup('When pixel error and recognition disagree','Historical f13 example at left. Synthetic VAL measurements on unprocessed inputs at right.')
+    reflected=(T/'reflection_ci.csv').exists()
+    f=setup('When pixel error and recognition disagree','Historical f13 example at left. Synthetic VAL measurements on unprocessed inputs at right.',5.35 if reflected else 3.65)
     a,b=f.subplots(1,2,gridspec_kw={'width_ratios':[.82,1.35]});f.subplots_adjust(left=.115,right=.965,bottom=.285,top=.712,wspace=.5)
+    if reflected:
+        f.subplots_adjust(bottom=.49,top=.772)
     q=read(G/'historical_f13.csv')[1:]
     a.set_title('(a)  f13 local error',loc='left')
     a.bar([0,1],[float(r['mse']) for r in q],width=.64,color=[C[0],C[1]])
@@ -73,7 +76,22 @@ def mechanism():
     b.set_xticks(range(5),['<.04','.04–.08','.08–.16','.16–.24','≥.24'])
     b.set_xlabel('Grayscale standard deviation / 255');b.grid(axis='y',alpha=.25)
     if maximum:b.legend(ncol=5,loc='lower center',bbox_to_anchor=(.5,-.413),columnspacing=.8,handlelength=1.5)
-    done(f,'fig2_mechanism_f13_decoupling','Lines join observed bins only. Circles denote Tesseract and squares denote PP-OCRv5. Only completed severity levels are shown.')
+    if reflected:
+        ax=f.add_axes([.196,.156,.752,.147])
+        ax.axvline(0,color='#758694',lw=.85,ls='--')
+        rows=read(T/'reflection_ci.csv')
+        ax.set_xlim(-60,60);ax.set_ylim(-.52,3.52)
+        for i,r in enumerate(rows):
+            x,lo,hi=[float(r[z]) for z in ['mean','lo','hi']]
+            color=C[2] if i<2 else C[1]
+            ax.errorbar(x,3-i,xerr=[[x-lo],[hi-x]],color=color,fmt='o',capsize=3,ms=4)
+            ax.text(hi+3 if x<0 else lo-3,3-i,f'{x:+.1f}',fontsize=7.5,va='center',ha='left' if x<0 else 'right',color=color,weight='bold')
+        ax.set_yticks([3,2,1,0],['EN   blanks','EN   CER','ZH   blanks','ZH   CER'])
+        ax.grid(axis='x',alpha=.16)
+        ax.set_xlabel('Reflected minus original degradation (percentage points)')
+        f.text(.045,.332,'(c)  Reflecting illumination at L3 while holding text fixed',fontsize=9,weight='bold')
+        f.text(.045,.066,'Panel c is a post hoc Tesseract check. Bars show paired 95% intervals from 10,000 resamples of 120 pages.',fontsize=7.1,color='#4D6172')
+    done(f,'fig2_mechanism_f13_decoupling','In b, circles denote Tesseract and squares denote PP-OCRv5. Lines join observed bins only. Only complete levels are shown.')
 def risk():
     src=T/'pareto_curve.csv'
     live=read(src) if src.exists() else []

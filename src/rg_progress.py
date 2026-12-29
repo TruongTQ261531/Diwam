@@ -15,9 +15,12 @@ def inventory():
             if (T/f'optics_{key}_{level}.csv').exists():continue
             n=len(list((V/('optics_'+key)).glob(str(level)+'_*.json')))
             if n:row('optical QA','Input_L'+str(level),key,'Synth VAL',n*20,'PARTIAL_NO_SCORE','page checkpoints',710291)
-    if (G/'training.jsonl').exists():
-        for path in sorted((V/'fit').glob('*/resume.pt')):
-            folder=path.parent
+    if not (T/'reflected_Tess_3.csv').is_file():
+        n=len(list((V/'reflect_Tess').glob('*.json')))
+        if n:row('post hoc optical diagnosis','Input_reflected_L3','Tess','Synth VAL',20*n,'PARTIAL_NO_SCORE','page checkpoints',710291)
+    if (G/'training.jsonl').exists() or (V/'fit').is_dir():
+        for folder in sorted((V/'fit').glob('*_*')):
+            if not folder.is_dir():continue
             if any((folder/f).exists() for f in ['done.json','budget_hold.json']):continue
             a,s=folder.name.rsplit('_',1)
             p=T/f'loss_{a}_{s}.csv'

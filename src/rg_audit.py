@@ -42,6 +42,24 @@ def run():
         ix=np.random.default_rng(SEEDS[0]).integers(0,120,size=(10000,120))
         lo,hi=np.percentile(delta[ix].mean(1),[2.5,97.5])
         check(np.allclose([delta.mean(),lo,hi],[float(q[k]) for k in ['mean','lo','hi']],atol=1e-10,rtol=0))
+    if (T/'reflection_ci.csv').exists():
+        import collections
+        design=obj(L/'illumination_diagnostic.json')
+        check(design['protocol']==sha(L/'protocol_v2.json') and design['level']==3)
+        for r in read(T/'reflection_ci.csv'):
+            def per_page(path):
+                s=collections.defaultdict(list)
+                for t in read(path):
+                    if t['lang']==r['lang']:s[t['doc']].append(t)
+                check(len(s)==120 and all(len(v)==10 for v in s.values()))
+                def score(q):
+                    if r['metric']=='blank_pp':return 10*sum(int(t['blank']) for t in q)
+                    return 100*sum(int(t['edits']) for t in q)/sum(int(t['chars']) for t in q)
+                return np.array([score(s[k]) for k in sorted(s)])
+            dif=per_page(T/'reflected_Tess_3.csv')-per_page(T/'optics_Tess_3.csv')
+            ix=np.random.default_rng(SEEDS[0]).integers(0,120,size=(10000,120))
+            lo,hi=np.percentile(dif[ix].mean(1),[2.5,97.5])
+            check(np.allclose([dif.mean(),lo,hi],[float(r[key]) for key in ['mean','lo','hi']],atol=1e-10,rtol=0))
     for r in read(A/'CLAIM_EVIDENCE_MATRIX_V2.csv'):check(sha(A/r['file'])==r['sha256'])
     for k in ['DocHighlight_test','synthetic_test','SD7K_test','zero_shot','test_access']:
         check(not obj(L/'official_status.json')[k])

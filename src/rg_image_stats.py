@@ -13,7 +13,7 @@ def summarize():
         if a=='Input':
             for r in ledger:
                 best=max(float(r[k]) for k in ['up','down','left','right'])
-                alignment.append(dict(seed=s,doc=r['doc'],group=r['group'],gain_db=best-float(r['psnr'])))
+                alignment.append(dict(seed=s,doc=r['doc'],group=r['group'],gain_db=best-float(r['psnr']),tracks=r['tracks'],shift=r['shift'],residual95=r['residual95']))
         group=by(ledger,'group')
         row=dict(arm=a,seed=s,n=len(ledger),groups=len(group))
         for m in ['psnr','ssim']:

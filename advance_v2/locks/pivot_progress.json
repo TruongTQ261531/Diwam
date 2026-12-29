@@ -1,4 +1,9 @@
 {
-  "decision": "HOLD_GATE1",
-  "eligible_for_test": false
+  "decision": "HOLD_MISSING_COMPARATORS",
+  "calibration": null,
+  "fit": 1242,
+  "completed": {},
+  "grid_points": 0,
+  "eligible_for_test": false,
+  "reason": "VAL only. Separate complete freeze and both required datasets mandatory."
 }

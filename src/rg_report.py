@@ -79,6 +79,8 @@ def generate():
          ('V','Page-level validation',T/'real_summary.csv'),('E','Exact recognition',T/'exact_summary.csv'),
          ('T','Measured CPU latency',T/'latency.csv')]:
         if path.exists():evidence(code,title,'DEV_ONLY',path)
+    for code,title,source in [('L','Language and column confounding','language_position.csv'),('H3','Reflected illumination on the full L3 roster','reflection_ci.csv'),('DM','Pixel error versus recognition discordance','mse_ocr_discordance.csv')]:
+        if (T/source).exists():evidence(code,title,'DIAGNOSTIC_ONLY',T/source)
     evidence('X','External image permissions still unresolved','BLOCKED',A/'RIGHTS.md')
     evidence('H','Official tests sealed','HOLD',L/'official_status.json')
     evidence('Z','No confirmatory release','HOLD',L/'final_freeze.json')
@@ -105,15 +107,41 @@ def generate():
         '', 'Ở f13 cũ, MSE giảm từ 108,83 xuống 83,41 nhưng bộ đọc trả rỗng cả 9 ký tự. Lỗi bình phương trên nền có thể giảm khi giảm nhiễu trong khi biên nét yếu đi. Bão hòa còn có thể triệt tiêu thông tin không khôi phục được. Đây là giả thuyết cơ chế. Một ô và tương quan trên ảnh suy giảm không chứng minh quan hệ nhân quả.',
         '', '## Sàng lọc một seed','',f"Quyết định hiện tại là `{decision.get('decision','PENDING')}`. Hoàn tất {len(fitted)} lượt fit seed đầu. Số điểm M5 đầy đủ là {decision.get('grid_points',0)}/10. Chưa xác nhận chế độ an toàn.",
         '', 'RG-DIPR có 40.843 tham số. Bốn lượt chạy trước với tensor hằng chỉ kiểm tra được cấu trúc và chi phí. Không dùng các lần này làm điểm chất lượng, tốc độ trang hay bằng chứng vượt đối chứng.']
+    language=get_csv(T/'language_position.csv')
+    contrast=[q for q in language if q['mode']=='optics' and q['reader']=='Tess' and q['level']=='3']
+    if contrast:
+        desc=', '.join(f"{q['lang']} có {q['blanks']}/{q['n']} ô rỗng" for q in contrast)
+        z.insert(z.index('## Sàng lọc một seed')-1,'\nTesseract ở mức 3 cho thấy '+desc+'. EN luôn ở trái và ZH ở phải. Mức bão hòa, bóng đổ, phông và ngôn ngữ thay đổi cùng nhau. Không quy chênh lệch này chỉ cho bộ đọc hoặc ngôn ngữ.')
+        reflected=get_csv(T/'reflection_ci.csv')
+        if reflected:
+            txt=['','### Phép kiểm tra bổ sung sau khi thấy kết quả mức 3','',
+                'Phản chiếu trường suy giảm, giữ nguyên chữ trên toàn bộ 120 trang. Giá trị dương nghĩa là tăng lỗi so với hướng chiếu sáng gốc. Không sử dụng phép kiểm tra này để hiệu chuẩn hay chọn mô hình.','',
+                '| Ngôn ngữ | Chỉ số | Chênh lệch điểm % | KTC 95% |','|---|---|---:|---:|']
+            for q in reflected:txt.append(f"| {q['lang']} | {q['metric']} | {fmt(q['mean'])} | [{fmt(q['lo'])}, {fmt(q['hi'])}] |")
+            i=z.index('## Sàng lọc một seed')-1
+            z[i:i]=txt
+    if split:
+        limit=obj(L/'protocol_v2.json')['cpu_plan']['model_meter_cap_s']
+        z+=['','Dự báo chi phí trước huấn luyện, dùng số đo một lượt truyền xuôi và tỷ lệ diện tích. Đây là phép ngoại suy sơ bộ, không phải thời gian huấn luyện thực đo. Ngân sách chung là '+str(limit)+' giây CPU.',
+            '','| Đối chứng | Dự báo truyền xuôi một epoch (giây CPU) |','|---|---:|']
+        for c in costs:
+            if c['arm']=='M5':continue
+            z.append(f"| {c['arm']} | {float(c['fixture_cpu'])*sizes['TRAIN']*(128/int(c['fixture_side']))**2:.2f} |")
     if fits:
         z+=['','| Mô hình | Seed | Trạng thái | Bước | CPU giây | Dự báo giây |','|---|---:|---|---:|---:|---:|']
         for r in fits:z.append(f"| {r['arm']} | {r['seed']} | {r['status']} | {r.get('steps','')} | {fmt(r.get('cpu_s'))} | {fmt(r.get('projected_s'))} |")
+    if latency:
+        z+=['','### Đo độ trễ CPU trên năm trang VAL cố định','','| Phương pháp | Seed | Cạnh dài (px) | Trung vị ms/trang |','|---|---:|---:|---:|']
+        for row in latency:z.append(f"| {row['arm']} | {row['seed']} | {row['long_edge']} | {fmt(row['cpu_ms_p50'])} |")
+        z+=['','Đã làm nóng một lần, loại giải mã ảnh và OCR khỏi thời gian. Máy chạy chung với tác vụ CPU khác. Không có số đo GPU hay VRAM.']
     if imgs:
         z+=['','### Kiểm tra ảnh toàn bộ VAL theo nhóm, cạnh dài 1.024 px','', '| Phương pháp | Seed | Trang | Nhóm | PSNR (dB) | SSIM |','|---|---:|---:|---:|---:|---:|']
         for q in imgs:z.append(f"| {q['arm']} | {q['seed']} | {q['n']} | {q['groups']} | {fmt(q['psnr'])} | {fmt(q['ssim'],5)} |")
         z+=['','Chẩn đoán ảnh riêng. Xem `metrics/vision_ci.csv` khi có các cặp so sánh. Không đủ để chọn ngưỡng hay khẳng định cải thiện OCR.']
         alignment=get_csv(T/'alignment.csv')
         if alignment:z+=['',f"Kiểm tra nhạy cảm căn chỉnh. {sum(float(q['gain_db'])>0 for q in alignment)}/{len(alignment)} trang đạt PSNR cao hơn khi thử một trong bốn dịch chuyển 1 pixel. Điểm chính giữ nguyên vị trí, không loại trang."]
+        tracked=[float(q['shift']) for q in alignment if q['shift'] and int(q['tracks'])>=40]
+        if tracked:z+=['',f"Ở độ phân giải VAL, {len(tracked)}/{len(alignment)} trang có ít nhất 40 điểm theo dõi hai chiều. Độ dịch trung vị trong nhóm này là {statistics.median(tracked):.3f} pixel. Không coi các trường hợp thiếu điểm là dịch bằng 0."]
     z+=['', '## Bảy tiêu chí xác nhận', '', '| Tiêu chí | Trạng thái | Bằng chứng còn thiếu |','|---|---|---|']
     for name,need in [('PSNR','Hai tập thật, R4 và các SOTA đủ ngân sách'),('SSIM và LPIPS','Chênh lệch và khoảng tin cậy trên TEST'),
         ('Exact CER','Đồng thuận hai bộ đọc mức 3–5'),('Reference-Anchored Proxy-CER và ô trống','Cùng neo, đủ cả hai bộ đọc'),

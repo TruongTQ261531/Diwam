@@ -1,13 +1,29 @@
 phase,arm,reader,seed,dataset,n,result,source
 reader,Input,PP,fixed,Synth VAL clean,2400,COMPLETE,metrics/clean_PP.csv
 reader,PP_no_oneDNN,PP,fixed,Synth VAL clean,120,STOPPED_TIMING,metrics/PP_initial_timing_only.csv
+optical QA,Input_L1,PP,710291,Synth VAL,2400,COMPLETE,metrics/optics_PP_1.csv
 reader,Input,Tess,fixed,Synth VAL clean,2400,COMPLETE,metrics/clean_Tess.csv
 optical QA,Input_L1,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_1.csv
 optical QA,Input_L2,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_2.csv
 optical QA,Input_L3,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_3.csv
+optical QA,Input_L4,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_4.csv
+optical QA,Input_L5,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_5.csv
 fixture,M5,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
 fixture,NAFNet,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
 fixture,Restormer,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
 fixture,ShadowRefiner,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
-optical QA,Input_L1,PP,710291,Synth VAL,1020,PARTIAL_NO_SCORE,page checkpoints
-optical QA,Input_L4,Tess,710291,Synth VAL,1760,PARTIAL_NO_SCORE,page checkpoints
+fit,M1,,20261228,DocHighlight TRAIN,311,COMPLETE,logs/training.jsonl
+post hoc optical diagnosis,Input_reflected_L3,Tess,710291,Synth VAL,2400,COMPLETE_NO_SELECTION,metrics/reflected_Tess_3.csv
+latency,BackgroundDivision,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_BackgroundDivision_20261228.csv
+latency,BackgroundDivision,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_BackgroundDivision_20261228.csv
+latency,CLAHE,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_CLAHE_20261228.csv
+latency,CLAHE,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_CLAHE_20261228.csv
+latency,Input,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_Input_20261228.csv
+latency,Input,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_Input_20261228.csv
+latency,LocalContrast,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_LocalContrast_20261228.csv
+latency,LocalContrast,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_LocalContrast_20261228.csv
+optical QA,Input_L2,PP,710291,Synth VAL,2100,PARTIAL_NO_SCORE,page checkpoints
+image,BackgroundDivision,,20261228,DocHighlight VAL,78,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,CLAHE,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,Input,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,LocalContrast,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints

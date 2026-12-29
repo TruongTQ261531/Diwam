@@ -58,7 +58,11 @@ def stage2():
         p=result['calibration']
         wrappers=[f"wrap_{a}_{p['kappa']}_{p['tau']}" for a in ['R6','CLAHE',*EXTERNAL]]
         evaluate(s,wrappers)
-    lock(L/'pivot_decision.json',result)
+    dp=L/'pivot_decision.json'
+    if dp.exists() and obj(dp).get('provisional'):
+        log(G/'decision_history.jsonl',obj(dp))
+        dp.unlink()
+    lock(dp,result)
 def stage3():
     # Ranking is by validation only, common training plan on the other two seeds.
     from rg_metrics import collect
@@ -77,11 +81,14 @@ def stage3():
     collect()
 def record_holds():
     from rg_metrics import decide
-    if not (L/'pivot_decision.json').exists():
+    if not (L/'pivot_decision.json').exists() or obj(L/'pivot_decision.json').get('provisional'):
         q=dict(decision='HOLD_GATE1',eligible_for_test=False)
         if (L/'gate1.json').exists() and obj(L/'gate1.json')['status']=='PASS':q=decide()
         # A progress snapshot is not an immutable selection.
         (L/'pivot_progress.json').write_text(json.dumps(q,indent=2)+'\n')
+        progress=L/'pivot_decision.json'
+        if q.get('decision','').startswith('HOLD'):
+            progress.write_text(json.dumps(dict(q,provisional=True),indent=2)+'\n')
     # Lack of an authorized SD7K asset is an independent scientific stop.
     if not (L/'final_freeze.json').exists():
         (L/'final_freeze.json').write_text(json.dumps(dict(status='HOLD',seeds=[],datasets=[],hashes={},

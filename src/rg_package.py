@@ -4,7 +4,7 @@ import subprocess,shutil,zipfile,re,tempfile
 fig=re.compile('fig(1_architecture_rgdipr|2_mechanism_f13_decoupling|3_risk_recovery_pareto|4_efficiency_bubble)\\.(pdf|png)')
 def files(root):
     a=root/'advance_v2'
-    src=list((root/'src').glob('rg_*.py'))+[root/k for k in ['src/queue_rgdipr.sh','src/advance_v2_replay.sh','README.md']]
+    src=list((root/'src').glob('rg_*.py'))+[root/k for k in ['src/queue_rgdipr.sh','src/advance_v2_replay.sh','src/rg_diagnostic.sh','README.md']]
     for f in sorted(src+[k for k in a.rglob('*') if k.is_file()]):
         if f.name.endswith(('.new','.tmp','.part')):continue
         if f.name=='verified_partial.csv' and (a/'logs/verified.csv').exists():continue

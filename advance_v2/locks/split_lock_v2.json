@@ -1,0 +1,18 @@
+{
+  "detected_cross_edges": 0,
+  "groups": "78cf59fd4b58d23de52587554cf517ac7801331d62b7d2c20c01e7ab60ca68fb",
+  "links": "5451280ab5c3ee50d2b2667b7cc7c721de9f4b528a971b254743ba6598c531fb",
+  "phash_pairs": 1445850,
+  "protocol": "6eccbd7e115830b4d7568093d3f9db10acab2b7e6f390eae9d248db5d068de0c",
+  "scope": "Archived test exclusion metadata only. No certification of unseen content or provenance. TRAIN text similarity via local SIFT and layout, not exhaustive transcription matching.",
+  "sift_candidates": 22545,
+  "sizes": {
+    "PRIOR_HELD": 128,
+    "QUARANTINE": 20,
+    "TEST_SEALED": 500,
+    "TRAIN": 1242,
+    "VAL": 311
+  },
+  "test_content_checked": false,
+  "verified": "6be76f9c3f812495fc2852cfc1494293d6d23ca21b281ef93fb49577fdc16b58"
+}

@@ -1,16 +1,32 @@
 # DiWaM-DocSHR
 
-**29/12/2026 UTC · EXPLORATORY_ONLY · P2 vẫn khóa**
+**29/12/2026 UTC · EXPLORATORY_ONLY · Test chính thức vẫn khóa, 0/500 cặp đã chấm**
 
-Đã hoàn thành thử nghiệm trên ảnh thật từ phần TRAIN của DocHighlight. CNN có cổng vòng 3 cải thiện cả PSNR, SSIM và tỷ lệ lỗi ký tự chẩn đoán so với bản có cổng vòng 2. Chưa có ứng viên đạt đồng thời các điều kiện phát triển đã khóa.
+DiWaM đã hoàn tất giai đoạn phát triển bổ sung R4–R7 trên DocHighlight TRAIN. Hồi quy ánh sáng R6 tăng PSNR trên dev. Chưa xác nhận được đồng thời chất lượng cấu trúc ảnh, khả năng bảo toàn chữ và an toàn trên vùng sạch. Chưa có ứng viên đủ điều kiện mở test hoặc gửi bài SIViP.
 
-| Giai đoạn | Tình trạng |
-|---|---|
-| P0 | Giữ nguyên kết quả và danh sách dev đã khóa trước đó. Không chạy lại P0. |
-| P1, vòng 1 | Giữ kết quả thử nghiệm CPU trên dữ liệu tổng hợp, tách riêng khỏi kết quả ảnh thật. |
-| P1, vòng 2 và 3 | Đã khôi phục và xác minh 72 cặp TRAIN ở revision `94165eab2ea24bd9c4b533f1847c4450fc5ef378`. Dùng 48 cặp để huấn luyện và giữ đủ 24 cặp dev cho cả sáu phương án. Bốn lần huấn luyện CPU đều hoàn thành 600 bước. |
-| P2 | Đã dùng đủ ba vòng dev. Không chọn ứng viên, không tải ảnh hay chấm điểm test chính thức trong đợt này. |
+## Kết quả trên ảnh thật
 
-So với CNN phần dư cùng vòng 3, bản có cổng tăng PSNR **0,111 dB**, dưới mốc 0,20 dB. SSIM giảm 0,002872 và tỷ lệ lỗi ký tự trung bình theo trang tăng 3,49 điểm phần trăm. So với đối chứng có PSNR cao nhất, mức tăng PSNR là 0,109 dB. Các số đo OCR chỉ dùng để phân tích 39 ô trên 20 trang, với nhãn do AI đọc và chưa được người kiểm chứng độc lập.
+Giữ đủ 48 cặp huấn luyện và 24 cặp dev ở revision `94165eab2ea24bd9c4b533f1847c4450fc5ef378`. R6 đạt trung bình **23,116 dB**, **SSIM 0,826127** và **CER chẩn đoán 25,94%** trên ba seed. CER dựa trên 39 ô ở 20 trang, với nhãn do AI đọc. Bản chép chưa được người kiểm chứng độc lập.
 
-Đã tái tạo các bảng kết quả và biểu đồ từ gói số liệu riêng tư. Tất cả kết quả bất lợi được giữ lại. Ảnh, bản chép, đầu ra OCR, trọng số và gói nghiên cứu không được đưa lên GitHub. Việc xác nhận còn phụ thuộc vào kết quả dev, nhãn đã kiểm chứng, thông tin nguồn vật lý, quyền dùng đối chứng và tài nguyên để đánh giá ba seed.
+| Hiệu ứng của R6 | CNN thuần R4 có tăng nét, đối chứng đã khóa | CNN ngữ cảnh R4 có tăng nét, PSNR cao nhất trong các CNN ba seed |
+|---|---|---|
+| Tăng PSNR, dB | +1,201 [0,658 đến 1,741] | +1,095 [0,556 đến 1,624] |
+| Thay đổi SSIM | +0,004975 [−0,000043 đến 0,013054] | +0,000965 [−0,002416 đến 0,004790] |
+| Giảm CER chẩn đoán, điểm phần trăm | +3,26 [−0,71 đến 8,47] | +3,70 [−0,16 đến 8,15] |
+
+Khoảng 95% được tính bằng 10.000 lần bootstrap ghép cặp theo nhóm tài liệu tạm thời, sau khi lấy trung bình ba seed trong từng nhóm. Đây là các khoảng mô tả trên dev đã dùng nhiều lần.
+
+So với CNN có PSNR cao nhất, R6 tăng PSNR trên 18/24 trang. Cận dưới SSIM thấp hơn mốc −0,002 và khoảng giảm CER chứa 0. Chỉ 3/20 trang có nhãn cải thiện cả ba chỉ số. So với ảnh đầu vào, cận trên tăng hư hại ô sạch là 3,85 điểm phần trăm, vượt giới hạn 0,5. CLAHE có CER chẩn đoán thấp hơn R6 trung bình 4,29 điểm phần trăm.
+
+## Tiến độ và kết quả bất lợi
+
+- P0 và P1 các vòng 1–3 được giữ nguyên theo mốc [fdea0cc](https://github.com/TruongTQ261531/Diwam/commit/fdea0cc98833d2e62df013dc44cacb5abfa8eb4c). Bản có cổng R3 tăng 0,111 dB, giảm SSIM 0,002872 và tăng CER 3,49 điểm phần trăm so với CNN phần dư cùng vòng. Ba ô mới bị OCR trả rỗng góp phần chính vào mức tăng lỗi.
+- Vòng 4–7 dùng CPU với sáu cấu hình, 13 lượt CNN đủ 600 bước và ba lượt hồi quy. Đã đánh giá 32 tổ hợp phương pháp và seed trên cùng 24 trang, gồm các phép tách thành phần. R5 và R7 không qua sàng lọc ban đầu. Bản R6 kết hợp giảm nhiễu và tăng nét cải thiện SSIM nhưng làm tăng hư hại ô sạch. Áp dụng chọn lọc giảm bớt hư hại so với bản kết hợp, kèm giảm PSNR và tăng CER.
+- Chỉ căn chỉnh tham chiếu ở 17 cặp huấn luyện. Đã xác minh 128 cặp TRAIN theo ID và băm ảnh. Cách ly cả đợt dự phòng A gồm 24 trang sau khi phát hiện liên hệ với tập huấn luyện. Đợt B gồm 32 trang chưa có bằng chứng về nguồn vật lý. Cả hai đợt chưa được chấm.
+- Đã tái tạo bảng và báo cáo từ gói số liệu riêng, đối chiếu 256 trung bình và khoảng tin cậy ghép cặp. Lưu cả kết quả âm. GitHub chỉ cập nhật tình trạng. Ảnh, bản chép, đầu ra OCR, trọng số và gói nghiên cứu được giữ riêng.
+
+## Điều kiện còn thiếu
+
+Cần bằng chứng về tài liệu gốc và phiên chụp, bản chép được kiểm chứng, đủ mẫu đánh giá hư hại và đối chứng mạnh đã xác minh quyền sử dụng. Đã chuẩn bị bộ thu ảnh riêng DW26B với 24 trang in, chưa có ảnh chụp thật. Chưa xác lập tính mới. Giữ nguyên ngưỡng, phạm vi nghiên cứu phi thương mại và khóa đánh giá chính thức.
+
+Nguồn ảnh thật là [DocHighlight](https://huggingface.co/datasets/shallwei/DocHighlight/tree/94165eab2ea24bd9c4b533f1847c4450fc5ef378) của Xu và cộng sự, PRCV 2025, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

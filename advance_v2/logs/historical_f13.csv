@@ -1,0 +1,4 @@
+arm,field,chars,error,blank,mse
+input,f13,9,0,0,157.70037508636855
+r3_residual,f13,9,0,0,108.82704076596588
+r3_gate,f13,9,9,1,83.4099792715428

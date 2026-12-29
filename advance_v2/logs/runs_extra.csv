@@ -1,0 +1,3 @@
+phase,arm,reader,seed,dataset,n,result,source
+optical QA,Input_L1,PP,710291,Synth VAL,1020,PARTIAL_NO_SCORE,page checkpoints
+optical QA,Input_L4,Tess,710291,Synth VAL,1760,PARTIAL_NO_SCORE,page checkpoints

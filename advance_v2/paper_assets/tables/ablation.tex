@@ -1,0 +1,19 @@
+\begin{table*}[tbp]
+\centering
+\caption{Ablation on DocHighlight validation, first seed. Higher PSNR and SSIM are better.}
+\label{tab:ablation}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Addition & Fit & PSNR (dB) & SSIM & LPIPS \\
+\midrule
+M1 & Fields & -- & -- & -- & -- \\
+M2 & Dual path & -- & -- & -- & -- \\
+M3 & Contrast floor & -- & -- & -- & -- \\
+M4 & Identity pairs & -- & -- & -- & -- \\
+M5 & Risk gate & shared & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize M5 requires a single calibrated operating point on the M4 checkpoint. No risk or quality is inferred from architecture tests. Dashes denote unmeasured values.\end{minipage}
+\end{table*}

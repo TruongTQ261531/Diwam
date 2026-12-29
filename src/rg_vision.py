@@ -1,0 +1,22 @@
+"""Image-only VAL diagnostics. No decisions or CER claims. Uses the complete fixed roster."""
+from rg_restore import *
+from rg_gate import require1
+from rg_input import ids,data,index
+def run(s,arms):
+    require1();old()
+    from pilot_metrics import psnr,ssim
+    for j,d in enumerate(ids('VAL')):
+        out={a:V/'image_pass'/f'{a}_{s}'/(d+'.json') for a in arms}
+        todo=[a for a in arms if not out[a].exists()]
+        if not todo:continue
+        x,y=data(d,'VAL')
+        for a,pred in variants(x,todo,s):
+            path=out[a];path.parent.mkdir(parents=True,exist_ok=True)
+            rec=dict(arm=a,seed=s,doc=d,group=index()[d]['group'],psnr=psnr(pred,y),ssim=ssim(pred,y),sha=sha(pred.tobytes()))
+            if a=='Input':
+                rec.update(up=psnr(x[:-1],y[1:]),down=psnr(x[1:],y[:-1]),left=psnr(x[:,:-1],y[:,1:]),right=psnr(x[:,1:],y[:,:-1]))
+            lock(path,rec)
+        if j%10==0:print(stamp(),j,flush=True)
+    for a in arms:
+        save(T/f'image_{a}_{s}.csv',[obj(V/'image_pass'/f'{a}_{s}'/(d+'.json')) for d in ids('VAL')])
+if __name__=='__main__':run(int(sys.argv[1]),sys.argv[2:])

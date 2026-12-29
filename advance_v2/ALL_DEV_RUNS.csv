@@ -1,0 +1,13 @@
+phase,arm,reader,seed,dataset,n,result,source
+reader,Input,PP,fixed,Synth VAL clean,2400,COMPLETE,metrics/clean_PP.csv
+reader,PP_no_oneDNN,PP,fixed,Synth VAL clean,120,STOPPED_TIMING,metrics/PP_initial_timing_only.csv
+reader,Input,Tess,fixed,Synth VAL clean,2400,COMPLETE,metrics/clean_Tess.csv
+optical QA,Input_L1,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_1.csv
+optical QA,Input_L2,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_2.csv
+optical QA,Input_L3,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_3.csv
+fixture,M5,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
+fixture,NAFNet,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
+fixture,Restormer,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
+fixture,ShadowRefiner,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
+optical QA,Input_L1,PP,710291,Synth VAL,1020,PARTIAL_NO_SCORE,page checkpoints
+optical QA,Input_L4,Tess,710291,Synth VAL,1760,PARTIAL_NO_SCORE,page checkpoints

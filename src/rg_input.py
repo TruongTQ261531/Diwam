@@ -14,6 +14,11 @@ def ids(role):
 def data(d,role,size=1024):
     check(index()[d]['role']==role)
     rec=obj(V/'checked'/f'{d}.json');check(not rec['existing'])
+    if role=='VAL' and size==1024:
+        cache=V/'val_cache'/f'{d}.npy'
+        if cache.is_file() and cache.with_suffix('.json').exists():
+            check(obj(cache.with_suffix('.json'))==dict(gt=rec['gt'],source=rec['source'],digest=sha(cache)))
+            return list(np.load(cache,allow_pickle=False))
     pair=[]
     for k in ['in','gt']:
         p=V/'train'/f'{d}_{k}.jpg'
@@ -25,6 +30,12 @@ def data(d,role,size=1024):
             im=cv.resize(im,(round(w*scale),round(h*scale)),interpolation=cv.INTER_AREA)
         pair.append(cv.cvtColor(im,cv.COLOR_BGR2RGB))
     check(pair[0].shape==pair[1].shape)
+    if role=='VAL' and size==1024:
+        cache.parent.mkdir(exist_ok=True)
+        tmp=cache.with_suffix('.'+str(os.getpid())+'.tmp')
+        with tmp.open('wb') as out:np.save(out,np.stack(pair),allow_pickle=False)
+        os.replace(tmp,cache)
+        lock(cache.with_suffix('.json'),dict(gt=rec['gt'],source=rec['source'],digest=sha(cache)))
     return pair
 def crop(x,y,d,seed):
     rng=np.random.default_rng([seed,int(d)])
@@ -38,17 +49,15 @@ def prepare():
     from rg_gate import require1
     require1()
     p=V/'patch';p.mkdir(exist_ok=True)
-    for j,d in enumerate(ids('TRAIN')):
-        dest=p/(d+'.npz')
-        if dest.exists():continue
-        x,y=data(d,'TRAIN')
-        samples={};id_flags=[]
-        for seed in SEEDS:
-            crops,is_id=crop(x,y,d,seed)
-            samples[str(seed)]=np.stack(crops);id_flags.append(is_id)
-        tmp=dest.with_suffix('.part')
-        with tmp.open('wb') as out:np.savez(out,flags=id_flags,**samples)
-        os.replace(tmp,dest)
-        if j%100==0:print('TRAIN cache',j,flush=True)
-    lock(V/'patches.json',{d:sha(p/(d+'.npz')) for d in ids('TRAIN')})
+    from concurrent.futures import ThreadPoolExecutor
+    import rg_cache
+    legacy()
+    from advance_model import grid
+    rg_cache.grid=grid
+    docs=ids('TRAIN')
+    with ThreadPoolExecutor(2) as pool:
+        for j,_ in enumerate(pool.map(rg_cache.one,docs)):
+            if j%100==0:print('TRAIN cache',j,flush=True)
+    lock(V/'patches.json',{d:sha(p/(d+'.npz')) for d in docs})
+    lock(V/'ridge_grid_hashes.json',{d:sha(V/'ridge_grid'/(d+'.npz')) for d in docs})
 if __name__=='__main__':prepare()

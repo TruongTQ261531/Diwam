@@ -1,0 +1,53 @@
+{
+  "pass_clean": true,
+  "protocol": "6eccbd7e115830b4d7568093d3f9db10acab2b7e6f390eae9d248db5d068de0c",
+  "synth": "1178c2508359aa1efa99136056fc3ecfb8f0062f7cdb6d71d79271f7c3637b6c",
+  "values": {
+    "PP": {
+      "EN": {
+        "CER": 0.029525445565814903,
+        "WER": 0.12444444444444444,
+        "empty": 0,
+        "exact": 874,
+        "n": 1200
+      },
+      "ZH": {
+        "CER": 0.0,
+        "WER": null,
+        "empty": 0,
+        "exact": 1200,
+        "n": 1200
+      },
+      "all": {
+        "CER": 0.02129471890971039,
+        "WER": 0.12444444444444444,
+        "empty": 0,
+        "exact": 2074,
+        "n": 2400
+      }
+    },
+    "Tess": {
+      "EN": {
+        "CER": 0.0,
+        "WER": 0.0,
+        "empty": 0,
+        "exact": 1200,
+        "n": 1200
+      },
+      "ZH": {
+        "CER": 0.02,
+        "WER": null,
+        "empty": 24,
+        "exact": 1176,
+        "n": 1200
+      },
+      "all": {
+        "CER": 0.00557534458726963,
+        "WER": 0.0,
+        "empty": 24,
+        "exact": 2376,
+        "n": 2400
+      }
+    }
+  }
+}

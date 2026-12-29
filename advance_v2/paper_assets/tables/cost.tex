@@ -1,0 +1,18 @@
+\begin{table*}[tbp]
+\centering
+\caption{CPU preflight with untrained forward passes.}
+\label{tab:cost}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Network & Parameters & Side (px) & GFLOPs$^*$ & CPU (s) & GPU \\
+\midrule
+M5 & 40843 & 128 & 0.021 & 0.031 & -- \\
+NAFNet & 29159715 & 128 & 8.028 & 1.506 & -- \\
+Restormer & 26126644 & 128 & 70.495 & 21.203 & -- \\
+ShadowRefiner & 406813208 & 256 & 546.237 & 258.853 & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize $^*$Executed convolution and linear layers only, counting a multiply and an addition separately. Shapes differ. Timings cover a single constant tensor and exclude initialization. Page latency cannot be inferred from these checks.\end{minipage}
+\end{table*}

@@ -1,0 +1,16 @@
+\begin{table*}[tbp]
+\centering
+\caption{Reader qualification on untreated synthetic validation controls.}
+\label{tab:readers}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Reader & Exact / total & CER (\%) & EN WER (\%) & Blanks & Upper (\%) & Max. breaks \\
+\midrule
+PP & 2074 / 2400 & 2.129 & 12.444 & 0 & 0.1443 & 4 \\
+Tess & 2376 / 2400 & 0.558 & 0.000 & 24 & 0.1260 & 6 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize Upper denotes the one-sided 95\% Clopper--Pearson bound under identity (zero new failures). The last column gives the maximum admissible number of new failures at the 0.5\% limit. These are design checks. Model safety remains unconfirmed.\end{minipage}
+\end{table*}

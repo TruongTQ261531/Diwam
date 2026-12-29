@@ -8,6 +8,7 @@ torch.set_num_threads(1)
 SEED0=SEEDS[0]
 EXTERNAL=['NAFNet','Restormer','ShadowRefiner']
 FITS=['R6','R4','M1','M2','M3','M4']+EXTERNAL
+@lru_cache(None)
 def old():
     legacy()
     import advance_model,advance_field
@@ -39,13 +40,14 @@ def get(arm,seed):
 def ridge(seed,schedule,d,started,prior,limit):
     mod,base=old()
     cache=V/'ridge_grid';cache.mkdir(exist_ok=True)
-    rng=np.random.default_rng(seed);obs=[];truth=[]
+    rng=np.random.default_rng(seed);obs=[];truth=[];hashes=obj(V/'ridge_grid_hashes.json')
     for i,doc in enumerate(schedule):
         path=cache/(doc+'.npz')
         if not path.is_file():
             x,y=data(doc,'TRAIN');tmp=path.with_suffix('.tmp')
             with tmp.open('wb') as out:np.savez(out,x=np.dstack(mod.grid(x)),y=np.dstack(mod.grid(y)))
             os.replace(tmp,path)
+        check(sha(path)==hashes[doc])
         with np.load(path,allow_pickle=False) as f:
             a,b=f['x'],f['y']
             for t,count in [(a,448),(b,64)]:
@@ -100,6 +102,14 @@ def train(arm,seed):
     torch.use_deterministic_algorithms(True);schedule=ids('TRAIN')
     random.Random(seed).shuffle(schedule)
     if arm=='R6':return ridge(seed,schedule,d,started,prior,cap)
+    if arm in EXTERNAL:
+        r=next(c for c in read(G/'fixture_cost.csv') if c['arm']==arm)
+        # Feasibility estimate only. Scale by pixels, ignore backward and optimizer.
+        projection=float(r['fixture_cpu'])*len(schedule)*(128/int(r['fixture_side']))**2
+        if projection>cap:
+            record(d,prior+time.process_time()-started)
+            lock(d/'budget_hold.json',dict(projected_forward_s=projection,available_s=cap,fixture=sha(G/'fixture_cost.csv')))
+            return receipt(arm,seed,'FORWARD_ESTIMATE_EXCEEDS_CAP',d,steps=0,projected_s=projection,available_s=cap)
     net=descriptor(arm).train();ticks=math.ceil(len(schedule)/4)
     optim=torch.optim.AdamW(net.parameters(),lr=.0004,foreach=False)
     scheduler=torch.optim.lr_scheduler.CosineAnnealingLR(optim,T_max=ticks,eta_min=.00004)

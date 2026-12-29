@@ -41,7 +41,7 @@ def run():
         shutil.copyfile(ROOT/p,root/p)
         if p.suffix=='.sh':(root/p).chmod(0o700)
     env=dict(os.environ,PYTHONPATH='src',PYTHONHASHSEED='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
-    for script in ['progress','stats','stage','fig','report','audit']:
+    for script in ['progress','fit_audit','stats','stage','fig','report','audit']:
         subprocess.run([sys.executable,'src/rg_'+script+'.py']+(['4'] if script=='stage' else []),check=True,cwd=root,env=env)
     manifest(root)
     z=d/'DiWaM-v2-evidence.zip';archive(root,z)

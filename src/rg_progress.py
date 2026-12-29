@@ -18,13 +18,22 @@ def inventory():
     if not (T/'reflected_Tess_3.csv').is_file():
         n=len(list((V/'reflect_Tess').glob('*.json')))
         if n:row('post hoc optical diagnosis','Input_reflected_L3','Tess','Synth VAL',20*n,'PARTIAL_NO_SCORE','page checkpoints',710291)
+    meters=[]
     if (G/'training.jsonl').exists() or (V/'fit').is_dir():
         for folder in sorted((V/'fit').glob('*_*')):
             if not folder.is_dir():continue
-            if any((folder/f).exists() for f in ['done.json','budget_hold.json']):continue
             a,s=folder.name.rsplit('_',1)
+            state='COMPLETE' if (folder/'done.json').exists() else 'RESOURCE_HOLD' if (folder/'budget_hold.json').exists() else 'INCOMPLETE'
+            meter=folder/'meter.json'
+            curve=T/f'loss_{a}_{s}.csv'
+            cpu=obj(meter)['core_seconds'] if meter.is_file() else None
+            if cpu is not None:
+                meters.append(dict(arm=a,seed=s,core_seconds=cpu,state=state,last_logged_step=len(read(curve)) if curve.exists() else '',
+                                   resume_sha=sha(folder/'resume.pt') if state=='INCOMPLETE' and (folder/'resume.pt').exists() else ''))
+            if state!='INCOMPLETE':continue
             p=T/f'loss_{a}_{s}.csv'
             if p.exists():row('fit',a,'','DocHighlight TRAIN',len(read(p)),'PARTIAL_NO_SCORE',str(p.relative_to(A)),s)
+    if meters:save(G/'model_cpu.csv',meters)
     for folder,prefix,dataset in [('real_scores','real','DocHighlight VAL'),('exact','exact','Synth VAL'),('image_pass','image','DocHighlight VAL')]:
         for d in sorted((V/folder).glob('*')):
             if not d.is_dir():continue

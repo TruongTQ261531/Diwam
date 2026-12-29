@@ -1,0 +1,7 @@
+arm,reader,metric,comparison,n,seeds,mean,lo,hi,wins,ties,losses
+Input,PP,exact_CER_reduction_L345_pp,Input,120,1,0.0,0.0,0.0,0,120,0
+Input,PP,exact_blank_reduction_L345_pp,Input,120,1,0.0,0.0,0.0,0,120,0
+Input,PP,exact_clean_damage_pp,Input,120,1,0.0,0.0,0.0,0,120,0
+Input,Tess,exact_CER_reduction_L345_pp,Input,120,1,0.0,0.0,0.0,0,120,0
+Input,Tess,exact_blank_reduction_L345_pp,Input,120,1,0.0,0.0,0.0,0,120,0
+Input,Tess,exact_clean_damage_pp,Input,120,1,0.0,0.0,0.0,0,120,0

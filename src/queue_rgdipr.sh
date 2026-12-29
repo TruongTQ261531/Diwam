@@ -40,6 +40,7 @@ msg "Step 4. Check single-shot prerequisites. Never bypass an incomplete freeze.
 python src/rg_stage.py 4
 msg "Step 5. Recompute and audit current evidence"
 python src/rg_progress.py
+python src/rg_fit_audit.py
 python src/rg_stats.py
 python src/rg_fig.py
 python src/rg_report.py

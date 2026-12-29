@@ -1,18 +1,24 @@
 \begin{table*}[tbp]
 \centering
-\caption{CPU preflight with untrained forward passes.}
+\caption{Measured CPU page latency on fixed validation pages, first seed.}
 \label{tab:cost}
 \small
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Network & Parameters & Side (px) & GFLOPs$^*$ & CPU (s) & GPU \\
+Method & Parameters & 1024 px (ms) & 2048 px (ms) & GPU & VRAM \\
 \midrule
-M5 & 40843 & 128 & 0.021 & 0.031 & -- \\
-NAFNet & 29159715 & 128 & 8.028 & 1.506 & -- \\
-Restormer & 26126644 & 128 & 70.495 & 21.203 & -- \\
-ShadowRefiner & 406813208 & 256 & 546.237 & 258.853 & -- \\
+BackgroundDivision & 0 & 226.00 & 1363.42 & -- & -- \\
+CLAHE & 0 & 71.24 & 303.65 & -- & -- \\
+Input & 0 & 3.39 & 6.05 & -- & -- \\
+LocalContrast & 0 & 138.27 & 458.55 & -- & -- \\
+M1 & 40843 & 995.55 & 5470.96 & -- & -- \\
+M2 & 40843 & 3352.09 & 8326.88 & -- & -- \\
+M3 & 40843 & 3210.27 & 23496.86 & -- & -- \\
+R4 & 4360 & 496.37 & 2093.86 & -- & -- \\
+R6 & 1260 & 471.31 & 1525.41 & -- & -- \\
+R6Combined & 1260 & 1043.92 & 5823.33 & -- & -- \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\begin{minipage}{0.97\linewidth}\footnotesize $^*$Executed convolution and linear layers only, counting a multiply and an addition separately. Shapes differ. Timings cover a single constant tensor and exclude initialization. Page latency cannot be inferred from these checks.\end{minipage}
+\begin{minipage}{0.97\linewidth}\footnotesize Median of five pages after warm-up. Timing excludes decoding and recognition. Other jobs shared the CPU. Input measures the copy operation. Separate numerical receipts give the untrained convolution and linear costs of the heavy networks. No GPU was available.\end{minipage}
 \end{table*}

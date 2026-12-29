@@ -95,7 +95,7 @@ def mechanism():
 def risk():
     src=T/'pareto_curve.csv'
     live=read(src) if src.exists() else []
-    if live:
+    if any(t['arm']!='Input' for t in live):
         f=setup('Risk and character recovery on validation','Worst-reader clean risk bound versus smaller reader-specific CER improvement. Each point is a measured run.')
         ax=f.add_axes([.13,.23,.82,.54]);ax.axvline(.5,color=C[1],ls='--')
         for a in live:
@@ -120,17 +120,33 @@ def risk():
     done(f,'fig3_risk_recovery_pareto',note)
 def efficiency():
     timing=T/'latency.csv';quality=T/'real_summary.csv'
+    if not quality.exists():quality=T/'vision.csv'
     if timing.exists() and quality.exists():
-        f=setup('Quality versus measured CPU time','Validation PSNR versus median page time at 1024 px. Bubble area increases with the log of parameter count.')
-        ax=f.add_axes([.13,.23,.80,.54]);lookup={(r['arm'],r['seed']):r for r in read(quality)}
+        f=setup('Image fidelity versus CPU latency','Validation at 1024 px. Bubble area increases with the logarithm of the fitted parameter count.',4.15)
+        ax=f.add_axes([.10,.215,.525,.523])
+        lookup={(r['arm'],r['seed']):r for r in read(quality)}
+        entries=[]
         for r in read(timing):
-            if r['long_edge']!='1024' or (r['arm'],r['seed']) not in lookup:continue
+            if r['long_edge']!='1024' or r['seed']!=str(SEEDS[0]) or (r['arm'],r['seed']) not in lookup:continue
             x=float(r['cpu_ms_p50']);y=float(lookup[r['arm'],r['seed']]['psnr'])
-            if x<=0:continue
-            ax.scatter(x,y,s=16+16*np.log10(1+int(r['params'])),c=C[0],alpha=.65)
-            ax.annotate(r['arm'],(x,y),xytext=(4,4),textcoords='offset points',fontsize=6)
-        ax.set_xscale('log');ax.set_xlabel('Median CPU time (ms per page)');ax.set_ylabel('PSNR (dB)')
-        note='Same fixed validation page roster. No GPU measurements.'
+            if x<=0 or r['arm'].startswith(('M5_','wrap_')):continue
+            entries.append((x,y,r))
+        entries.sort(key=lambda a:a[0])
+        f.text(.682,.777,'Method',weight='bold',fontsize=7.8)
+        f.text(.896,.777,'ms',weight='bold',fontsize=7.8,ha='right')
+        f.text(.971,.777,'dB',weight='bold',fontsize=7.8,ha='right')
+        labels={'BackgroundDivision':'BG division','LocalContrast':'Local contrast','R6Combined':'R6 combined'}
+        for i,(x,y,r) in enumerate(entries):
+            name=r['arm']
+            col=C[0] if name.startswith('M') else C[1] if name.startswith('R') else C[2]
+            ax.scatter(x,y,s=20+17*np.log10(1+int(r['params'])),c=col,alpha=.8,edgecolor='white',linewidth=.55,zorder=4)
+            height=.726-i*min(.06,.564/max(len(entries)-1,1))
+            f.text(.682,height,labels.get(name,name),color=col,fontsize=7.5)
+            f.text(.896,height,('%.1f'%x),fontsize=7.5,ha='right')
+            f.text(.971,height,('%.2f'%y),fontsize=7.5,ha='right')
+        ax.margins(x=.12,y=.16);ax.grid(alpha=.2)
+        ax.set_xscale('log');ax.set_xlabel('Median CPU time (ms per page)');ax.set_ylabel('Group-mean PSNR (dB)')
+        note='First seed, before gate calibration. Five fixed pages for timing. The same full roster for quality. No GPU measurements.'
     else:
         f=setup('Architecture cost   /   Forward checks','Untrained CPU fixtures only. Input sizes differ. These points do not measure restoration quality or page speed.')
         ax=f.add_axes([.14,.235,.80,.54])

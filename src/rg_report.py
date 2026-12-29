@@ -56,10 +56,21 @@ def generate():
         ['Reader','Exact / total','CER (\\%)','EN WER (\\%)','Blanks','Upper (\\%)','Max. breaks'],
         [[q['engine'],q['exact']+' / '+q['n'],fmt(100*float(q['CER'])),fmt(100*float(q['WER'])),q['empty'],fmt(100*float(q['identity_upper']),4),q['max_breaks']] for q in controls],
         r'Upper denotes the one-sided 95\% Clopper--Pearson bound under identity (zero new failures). The last column gives the maximum admissible number of new failures at the 0.5\% limit. These are design checks. Model safety remains unconfirmed.')
-    table('cost','CPU preflight with untrained forward passes.',
-        ['Network','Parameters','Side (px)','GFLOPs$^*$','CPU (s)','GPU'],
-        [[q['arm'],q['params'],q['fixture_side'],fmt(q['conv_linear_gflops']),fmt(q['fixture_cpu']),'--'] for q in costs],
-        r'$^*$Executed convolution and linear layers only, counting a multiply and an addition separately. Shapes differ. Timings cover a single constant tensor and exclude initialization. Page latency cannot be inferred from these checks.')
+    if latency:
+        lookup={(q['arm'],q['long_edge']):q for q in latency if q['seed']==str(SEEDS[0])}
+        measured=[]
+        for a in sorted({k for k,l in lookup}):
+            if not all((a,j) in lookup for j in ('1024','2048')):continue
+            values=[fmt(lookup[a,j]['cpu_ms_p50'],2) for j in ('1024','2048')]
+            measured.append([a,lookup[a,'1024']['params'],*values,'--','--'])
+        table('cost','Measured CPU page latency on fixed validation pages, first seed.',
+            ['Method','Parameters','1024 px (ms)','2048 px (ms)','GPU','VRAM'],measured,
+            'Median of five pages after warm-up. Timing excludes decoding and recognition. Other jobs shared the CPU. Input measures the copy operation. Separate numerical receipts give the untrained convolution and linear costs of the heavy networks. No GPU was available.')
+    else:
+        table('cost','CPU preflight with untrained forward passes.',
+            ['Network','Parameters','Side (px)','GFLOPs$^*$','CPU (s)','GPU'],
+            [[q['arm'],q['params'],q['fixture_side'],fmt(q['conv_linear_gflops']),fmt(q['fixture_cpu']),'--'] for q in costs],
+            r'$^*$Executed convolution and linear layers only, counting a multiply and an addition separately. Shapes differ. Timings cover a single constant tensor and exclude initialization. Page latency cannot be inferred from these checks.')
     info=[]
     def evidence(id,claim,status,p):
         check(p.exists(),str(p))
@@ -79,8 +90,9 @@ def generate():
          ('V','Page-level validation',T/'real_summary.csv'),('E','Exact recognition',T/'exact_summary.csv'),
          ('T','Measured CPU latency',T/'latency.csv')]:
         if path.exists():evidence(code,title,'DEV_ONLY',path)
-    for code,title,source in [('L','Language and column confounding','language_position.csv'),('H3','Reflected illumination on the full L3 roster','reflection_ci.csv'),('DM','Pixel error versus recognition discordance','mse_ocr_discordance.csv')]:
+    for code,title,source in [('D1','Paired fidelity discordance','tradeoffs.csv'),('L','Language and column confounding','language_position.csv'),('H3','Reflected illumination on the full L3 roster','reflection_ci.csv'),('DM','Pixel error versus recognition discordance','mse_ocr_discordance.csv')]:
         if (T/source).exists():evidence(code,title,'DIAGNOSTIC_ONLY',T/source)
+    if (G/'fit_audit.csv').exists():evidence('F2','Fit schedules and private model digests','VERIFIED_AT_EXPORT',G/'fit_audit.csv')
     evidence('X','External image permissions still unresolved','BLOCKED',A/'RIGHTS.md')
     evidence('H','Official tests sealed','HOLD',L/'official_status.json')
     evidence('Z','No confirmatory release','HOLD',L/'final_freeze.json')
@@ -127,9 +139,17 @@ def generate():
         for c in costs:
             if c['arm']=='M5':continue
             z.append(f"| {c['arm']} | {float(c['fixture_cpu'])*sizes['TRAIN']*(128/int(c['fixture_side']))**2:.2f} |")
+    meters=get_csv(G/'model_cpu.csv')
+    if meters:
+        total=sum(float(r['core_seconds']) for r in meters)
+        z+=['',f"Đồng hồ CPU của các lượt huấn luyện ghi nhận {total:.2f}/14.400 giây tại thời điểm lấy bản ghi. Không tính giải mã, đo VAL hay OCR vào hạn mức huấn luyện. Xem `logs/model_cpu.csv` để phân biệt lượt đã kết thúc và lượt đang dở."]
     if fits:
         z+=['','| Mô hình | Seed | Trạng thái | Bước | CPU giây | Dự báo giây |','|---|---:|---|---:|---:|---:|']
         for r in fits:z.append(f"| {r['arm']} | {r['seed']} | {r['status']} | {r.get('steps','')} | {fmt(r.get('cpu_s'))} | {fmt(r.get('projected_s'))} |")
+    audits=get_csv(G/'fit_audit.csv')
+    for r in audits:
+        if r['arm']=='M4':
+            z+=['',f"Đã kiểm băm checkpoint. Với seed {r['seed']}, M4 nhận {r['identity_draws']}/{r['n']} cặp đồng nhất ({100*int(r['identity_draws'])/int(r['n']):.2f}%) khi đặt xác suất 18%. M5 dùng lại trọng số này. Chưa suy ra độ an toàn từ tần suất lấy mẫu."]
     if latency:
         z+=['','### Đo độ trễ CPU trên năm trang VAL cố định','','| Phương pháp | Seed | Cạnh dài (px) | Trung vị ms/trang |','|---|---:|---:|---:|']
         for row in latency:z.append(f"| {row['arm']} | {row['seed']} | {row['long_edge']} | {fmt(row['cpu_ms_p50'])} |")
@@ -138,10 +158,41 @@ def generate():
         z+=['','### Kiểm tra ảnh toàn bộ VAL theo nhóm, cạnh dài 1.024 px','', '| Phương pháp | Seed | Trang | Nhóm | PSNR (dB) | SSIM |','|---|---:|---:|---:|---:|---:|']
         for q in imgs:z.append(f"| {q['arm']} | {q['seed']} | {q['n']} | {q['groups']} | {fmt(q['psnr'])} | {fmt(q['ssim'],5)} |")
         z+=['','Chẩn đoán ảnh riêng. Xem `metrics/vision_ci.csv` khi có các cặp so sánh. Không đủ để chọn ngưỡng hay khẳng định cải thiện OCR.']
+        pairs=get_csv(T/'vision_ci.csv')
+        if pairs:
+            z+=['','| Phương pháp | Mốc | Chỉ số | Chênh lệch | KTC 95% | Thắng / hòa / thua |','|---|---|---|---:|---:|---:|']
+            for v in pairs:
+                if v['baseline']!='Input':continue
+                decimals=5 if v['metric']=='ssim' else 3
+                z.append(f"| {v['arm']} | Input | {v['metric']} | {fmt(v['mean'],decimals)} | [{fmt(v['lo'],decimals)}, {fmt(v['hi'],decimals)}] | {v['wins']} / {v['ties']} / {v['losses']} |")
+            z+=['','Trung bình các trang trong từng nhóm rồi lấy mẫu lại theo nhóm 10.000 lần. Chênh lệch dương nghĩa là phương pháp đạt điểm cao hơn Input. Tất cả đối chiếu là thăm dò trên VAL.']
+        strong=[v for v in pairs if (v['baseline']=='R6Combined' and v['arm'] in ['M1','M2','M3','M4']) or
+                 (v['arm']=='R6Combined' and v['baseline'] in ['R4','R6'])]
+        if strong:
+            z+=['','### Đối chiếu trực tiếp với R6 Combined','','| Hiệu số | Chỉ số | Trung bình | KTC 95% |','|---|---|---:|---:|']
+            for q in strong:
+                d=5 if q['metric']=='ssim' else 3
+                z.append(f"| {q['arm']} − {q['baseline']} | {q['metric']} | {fmt(q['mean'],d)} | [{fmt(q['lo'],d)}, {fmt(q['hi'],d)}] |")
+            z+=['','R6 dùng hồi quy ridge trên 448 vị trí ảnh suy giảm và 64 vị trí ảnh sạch mỗi trang. Các CNN dùng một crop mỗi trang trong một epoch. Chung tài liệu và seed, chi phí tối ưu và số quan sát khác nhau. Bảng này chỉ đo độ trung thực hình ảnh.']
+        increments=get_csv(T/'ablation_ci.csv')
+        if increments:
+            z+=['','### Đóng góp từng thành phần trên cùng nhóm','', '| So sánh | Chỉ số | Chênh lệch | KTC ghép cặp 95% | Nhóm tăng / hòa / giảm |','|---|---|---:|---:|---:|']
+            for v in increments:
+                d=5 if v['metric']=='ssim' else 3
+                z.append(f"| {v['arm']} − {v['baseline']} | {v['metric']} | {fmt(v['mean'],d)} | [{fmt(v['lo'],d)}, {fmt(v['hi'],d)}] | {v['wins']} / {v['ties']} / {v['losses']} |")
+            z+=['','M2 thêm nhánh thị giác và nhánh nét chữ. M3 thêm sàn tương phản nét. M4 thêm cặp đồng nhất và phạt sai lệch. Đây là khác biệt trên VAL với nguyên tắc giữ nguyên thứ tự lấy mẫu. Chưa xác nhận độ bền qua các seed.']
+        trade=get_csv(T/'tradeoffs.csv')
+        if trade:
+            z+=['','### Tách biệt giữa PSNR và SSIM','', '| Phương pháp | Seed | Cùng tăng | PSNR tăng, SSIM giảm | PSNR giảm, SSIM tăng | Cùng giảm | Hòa ít nhất một chỉ số |','|---|---:|---:|---:|---:|---:|---:|']
+            for q in trade:z.append(f"| {q['arm']} | {q['seed']} | {q['both_gain']} | {q['psnr_gain_ssim_loss']} | {q['psnr_loss_ssim_gain']} | {q['both_loss']} | {q['ties']} |")
+            z+=['','Số nhóm so với Input. Đây là phân tích mô tả sau khi quan sát kết quả. Không loại nhóm và không lựa chọn mô hình bằng bảng này. Không suy diễn khả năng nhận dạng từ hai chỉ số ảnh.']
         alignment=get_csv(T/'alignment.csv')
         if alignment:z+=['',f"Kiểm tra nhạy cảm căn chỉnh. {sum(float(q['gain_db'])>0 for q in alignment)}/{len(alignment)} trang đạt PSNR cao hơn khi thử một trong bốn dịch chuyển 1 pixel. Điểm chính giữ nguyên vị trí, không loại trang."]
         tracked=[float(q['shift']) for q in alignment if q['shift'] and int(q['tracks'])>=40]
         if tracked:z+=['',f"Ở độ phân giải VAL, {len(tracked)}/{len(alignment)} trang có ít nhất 40 điểm theo dõi hai chiều. Độ dịch trung vị trong nhóm này là {statistics.median(tracked):.3f} pixel. Không coi các trường hợp thiếu điểm là dịch bằng 0."]
+    grid=[r for r in imgs if r['arm'].startswith('M5_') and r['seed']==str(SEEDS[0])]
+    if grid:
+        z+=['','### Lưới cổng M5 chưa hiệu chuẩn','',f"Đã tính chỉ số ảnh cho {len(grid)}/10 cấu hình. Chỉ số ảnh không xác định được điểm vận hành an toàn. Chưa có đủ dữ liệu về ô sạch bị hỏng và mức phục hồi CER trên cả hai bộ đọc. Không khóa ngưỡng từ riêng PSNR hoặc SSIM."]
     z+=['', '## Bảy tiêu chí xác nhận', '', '| Tiêu chí | Trạng thái | Bằng chứng còn thiếu |','|---|---|---|']
     for name,need in [('PSNR','Hai tập thật, R4 và các SOTA đủ ngân sách'),('SSIM và LPIPS','Chênh lệch và khoảng tin cậy trên TEST'),
         ('Exact CER','Đồng thuận hai bộ đọc mức 3–5'),('Reference-Anchored Proxy-CER và ô trống','Cùng neo, đủ cả hai bộ đọc'),

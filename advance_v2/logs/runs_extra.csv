@@ -1,6 +1,13 @@
 phase,arm,reader,seed,dataset,n,result,source
-optical QA,Input_L2,PP,710291,Synth VAL,2100,PARTIAL_NO_SCORE,page checkpoints
-image,BackgroundDivision,,20261228,DocHighlight VAL,78,PARTIAL_PAGES_NO_SCORE,page checkpoints
-image,CLAHE,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
-image,Input,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
-image,LocalContrast,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+fit,NAFNet,,20261228,DocHighlight TRAIN,50,PARTIAL_NO_SCORE,metrics/loss_NAFNet_20261228.csv
+real,Input,both,20261228,DocHighlight VAL,62,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_-1,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_0.04,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_0.12,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_0.28,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_0.6,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_-1,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_0.04,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_0.12,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_0.28,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_0.6,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints

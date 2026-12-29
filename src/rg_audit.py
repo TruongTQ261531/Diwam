@@ -42,6 +42,48 @@ def run():
         ix=np.random.default_rng(SEEDS[0]).integers(0,120,size=(10000,120))
         lo,hi=np.percentile(delta[ix].mean(1),[2.5,97.5])
         check(np.allclose([delta.mean(),lo,hi],[float(q[k]) for k in ['mean','lo','hi']],atol=1e-10,rtol=0))
+    if (G/'training.jsonl').exists():
+        import random
+        import math
+        train=sorted(r['key'][6:] for r in read(L/'group_manifest_v2.csv') if r['role']=='TRAIN')
+        for r in map(json.loads,(G/'training.jsonl').read_text().splitlines()):
+            if r['status']!='COMPLETE':continue
+            check(r['split']==sha(L/'split_lock_v2.json') and r['protocol']==sha(L/'protocol_v2.json'))
+            check(r['seed'] in SEEDS and len(bytes.fromhex(r['weights']))==32)
+            if r['arm']=='R6':
+                check(r['steps']==len(train) and r['observations']==512*len(train))
+                continue
+            schedule=train.copy()
+            random.Random(r['seed']).shuffle(schedule)
+            check(r['schedule']==sha(json.dumps(schedule).encode()) and r['steps']==math.ceil(len(train)/4))
+            curve=read(T/f"loss_{r['arm']}_{r['seed']}.csv")
+            check(len(curve)==r['steps'] and all(int(v['step'])==i+1 and math.isfinite(float(v['loss'])) for i,v in enumerate(curve)))
+    for r in read(G/'fit_audit.csv') if (G/'fit_audit.csv').exists() else []:
+        check(r['split']==sha(L/'split_lock_v2.json') and r['protocol']==sha(L/'protocol_v2.json'))
+        receipt=next(q for q in map(json.loads,(G/'training.jsonl').read_text().splitlines()) if
+                     q['arm']==r['arm'] and str(q['seed'])==r['seed'] and q['status']=='COMPLETE')
+        check(receipt['weights']==r['model_sha256'])
+        if r['arm']=='M4':
+            labels=read(T/f"identity_draws_{r['seed']}.csv")
+            check(sha(json.dumps([q['doc'] for q in labels]).encode())==receipt['schedule']==r['order'])
+            check(len(labels)==int(r['n']) and sum(int(q['identity']) for q in labels)==int(r['identity_draws']))
+    if (T/'vision_ci.csv').exists():
+        from collections import defaultdict
+        from functools import lru_cache
+        @lru_cache(None)
+        def groups(arm,s,m):
+            z=defaultdict(list)
+            for r in read(T/f'image_{arm}_{s}.csv'):z[r['group']].append(float(r[m]))
+            return np.array([sum(z[g])/len(z[g]) for g in sorted(z)])
+        roster={(r['arm'],r['seed']) for r in read(T/'vision.csv')}
+        for row in read(T/'vision_ci.csv'):
+            a,b,k=row['arm'],row['baseline'],row['metric']
+            ss=sorted(s for arm,s in roster if arm==a and (b,s) in roster)
+            dif=np.mean([groups(a,s,k)-groups(b,s,k) for s in ss],axis=0)
+            check(len(dif)==int(row['n']) and len(ss)==int(row['seeds']))
+            idx=np.random.default_rng(SEEDS[0]).integers(0,len(dif),size=(10000,len(dif)))
+            lo,hi=np.percentile(dif[idx].mean(1),[2.5,97.5])
+            check(np.allclose([dif.mean(),lo,hi],[float(row[k]) for k in ['mean','lo','hi']],rtol=0,atol=1e-10))
     if (T/'reflection_ci.csv').exists():
         import collections
         design=obj(L/'illumination_diagnostic.json')

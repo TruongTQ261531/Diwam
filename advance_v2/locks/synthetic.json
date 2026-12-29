@@ -1,0 +1,29 @@
+{
+  "code": "c4979ff2c73c5df419b70e70321c41d2e20fca48cb4f70f194aa9635acb994c3",
+  "distinct": 5000,
+  "fonts": [
+    "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+  ],
+  "master": "8d1426bb28b04d0f1373efc3d0f9a6a649ff89407b853e48e0b743f5b8a30214",
+  "protocol": "6eccbd7e115830b4d7568093d3f9db10acab2b7e6f390eae9d248db5d068de0c",
+  "sheets": [
+    {
+      "docs": 120,
+      "en": 1200,
+      "fields": 2400,
+      "sha256": "5661bada6365b3df574265b3b0705b4ac918573a2a7f1ef2394b0381b3c7b42a",
+      "split": "VAL",
+      "zh": 1200
+    },
+    {
+      "docs": 130,
+      "en": 1300,
+      "fields": 2600,
+      "sha256": "f1ee68892b2cfff2c2bfc7de41ac1f759d4299e5ebb2e08127f8a61fd505d694",
+      "split": "TEST",
+      "zh": 1300
+    }
+  ],
+  "source": "39b181c280d8a3a7b15e84942d4b114f21fdf7ad2edfee6a1237c6448ac9a416"
+}

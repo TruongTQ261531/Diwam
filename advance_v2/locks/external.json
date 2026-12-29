@@ -1,0 +1,50 @@
+{
+  "NAFNet_license": {
+    "sha": "a29ecef3456149898f08e4c71b11b33e7d333664e087bc212e84e18ddd6599ad",
+    "url": "https://raw.githubusercontent.com/megvii-research/NAFNet/2b4af71ebe098a92a75910c233a3965a3e93ede4/LICENSE"
+  },
+  "Restormer_license.md": {
+    "sha": "2b93776512924bc095ec5d97a79d76cf1ab401ae641d1ae1f46e94f1c53a2e59",
+    "url": "https://raw.githubusercontent.com/swz30/Restormer/68dc6ac472db26f16361150cb7a96a1bc87da93f/LICENSE.md"
+  },
+  "SD7K_license": {
+    "sha": "8bc89f3f97bce52fc3f3446ef6ee29834c7b7724cf7f47341cf92aaa765eb151",
+    "url": "https://raw.githubusercontent.com/CXH-Research/DocShadow-SD7K/b9395ed333c916051d7ae58be212ac62119b61f5/LICENSE"
+  },
+  "ShadowRefiner_license.txt": {
+    "sha": "feebcb357a22be5d7e532392e5b55c5894da8251b82a80d4971b61f2452cf05d",
+    "url": "https://raw.githubusercontent.com/movingforward100/Shadow_R/68d231cf15199c43e949a280dadb0d4c1aca0160/LICENSE.txt"
+  },
+  "naf_arch": {
+    "sha": "01b22270cc93f1bb90c0e3e4490e98b023fcf73f8552860b4a9ee880ce5c6967",
+    "url": "https://raw.githubusercontent.com/megvii-research/NAFNet/2b4af71ebe098a92a75910c233a3965a3e93ede4/basicsr/models/archs/NAFNet_arch.py"
+  },
+  "naf_norm": {
+    "sha": "5a11af2e7c2d7a7b57c1fbd7e19cf0a50b4b4e8c7ae7dd203a915d7a707e7005",
+    "url": "https://raw.githubusercontent.com/megvii-research/NAFNet/2b4af71ebe098a92a75910c233a3965a3e93ede4/basicsr/models/archs/arch_util.py"
+  },
+  "rest_arch": {
+    "sha": "3be243fa3c8e2cb2c9459eeac062b04d6084dbcc328292dae1c3e52ba6f7434a",
+    "url": "https://raw.githubusercontent.com/swz30/Restormer/68dc6ac472db26f16361150cb7a96a1bc87da93f/basicsr/models/archs/restormer_arch.py"
+  },
+  "sf_conv": {
+    "sha": "c3eb1be1c20c3d5ffeb3c30f351e6d4b84641f79f977d49c77c748603e5d1e88",
+    "url": "https://raw.githubusercontent.com/movingforward100/Shadow_R/68d231cf15199c43e949a280dadb0d4c1aca0160/model_convnext.py"
+  },
+  "sf_ffc": {
+    "sha": "053a97737a65bb87ef171510ed913b41e4d982ddf1315f755a561373ae3ef6fa",
+    "url": "https://raw.githubusercontent.com/movingforward100/Shadow_R/68d231cf15199c43e949a280dadb0d4c1aca0160/saicinpainting/training/modules/ffc0.py"
+  },
+  "sf_rest": {
+    "sha": "7b678edf69b8b89f4857230c2be0b94d26332b75b4e1e2337923606b84a91063",
+    "url": "https://raw.githubusercontent.com/movingforward100/Shadow_R/68d231cf15199c43e949a280dadb0d4c1aca0160/Restormer/restormer_arch.py"
+  },
+  "sr_arch": {
+    "sha": "58e002a454d03e5836ce5c030362522e40f89db77881ef0398f7fb7b70a3db49",
+    "url": "https://raw.githubusercontent.com/movingforward100/Shadow_R/68d231cf15199c43e949a280dadb0d4c1aca0160/model.py"
+  },
+  "sr_freq": {
+    "sha": "36d98c55a48c99f5ddffc4caeb2948b4a4b83f9ce6941f8c4c377e3e444339ef",
+    "url": "https://raw.githubusercontent.com/movingforward100/Shadow_R/68d231cf15199c43e949a280dadb0d4c1aca0160/myFFCResblock0.py"
+  }
+}

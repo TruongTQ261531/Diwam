@@ -1,0 +1,18 @@
+# Source and rights register for v2
+
+The public branch contains authored code, aggregate and non-text numerical ledgers, diagrams and documents. All raw photographs, restorations, OCR strings, private DW26B source files, downloaded implementations, weights and model caches remain outside the Git checkout. The prior DiWaM workspace is a local input. No paid APIs, human review or other project data were used.
+
+| Material | Evidence | Scope |
+|---|---|---|
+| [DocHighlight, Xu et al., PRCV 2025](https://huggingface.co/datasets/shallwei/DocHighlight/tree/94165eab2ea24bd9c4b533f1847c4450fc5ef378) | Prior signed-off internal NC register and revision-specific model card, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Internal noncommercial research only. TRAIN pairs are verified, grouped, resized and cropped. No public images, text or weights. Respect attribution and ShareAlike where applicable. TEST pixels sealed. |
+| [SD7K source](https://github.com/CXH-Research/DocShadow-SD7K/tree/b9395ed333c916051d7ae58be212ac62119b61f5) | MIT notice applies to repository software. The authors link to OpenXLab and OneDrive. CONNECT refused on both in this environment. | No 2K image grant established. No SD7K download, learning or evaluation. The two Hugging Face entries matching sd7k describe generated samples with scheduler fields and are unrelated. |
+| [Kligler](https://www.kaggle.com/datasets/xuhangc/kliglers-dataset) and [Jung](https://www.kaggle.com/datasets/xuhangc/jungs-dataset) | Linked in SD7K README, source portals unavailable | No rights established. No evaluation. |
+| [RealDAE](https://huggingface.co/datasets/FahNos/RealDAE) | Metadata for mirror lacks a grant, README unavailable | Not used. No comparisons on mismatched datasets. |
+| [NAFNet](https://github.com/megvii-research/NAFNet/tree/2b4af71ebe098a92a75910c233a3965a3e93ede4) | MIT, with BasicSR attribution and Apache-2.0 in LICENSE | Original architecture and LayerNorm definitions retrieved at pinned revision. Width 32, 2/2/4/8 encoder, 12 middle and 2/2/2/2 decoder blocks. No local pooling conversion. |
+| [Restormer](https://github.com/swz30/Restormer/tree/68dc6ac472db26f16361150cb7a96a1bc87da93f) | MIT, LICENSE.md | Default class, 48 channels. No official weights. |
+| [ShadowRefiner](https://github.com/movingforward100/Shadow_R/tree/68d231cf15199c43e949a280dadb0d4c1aca0160) | MIT, LICENSE.txt | Default final_net with the included ConvNeXt, FFC and Restormer modules. Local class-only loader avoids external training scripts and checkpoint loading. Upstream notices retained privately. |
+| [PP-OCRv5 mobile](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec/tree/682f20538d8c086cb2128e5cfac775e6c4904e85) | Apache-2.0 card and pinned files | CPU Paddle inference on fixed lines. Tesseract 5.5.0 and Debian eng and chi_sim packs are the second, independent family, Apache-2.0. No claim of DeepSeek inference. |
+| [LPIPS](https://github.com/richzhang/PerceptualSimilarity) | Local v0.1 AlexNet calibration, torchvision hash-checked backbone, numerical identity fixture | Evaluation only, no model redistribution. |
+| Synthetic sheets | Original DW26B digital sources and original EN/ZH expansions. DejaVu Sans and Noto Sans CJK SC system fonts, no bundled fonts. | Unicode source labels remain private, statistical counts may be published. |
+
+See logs/access.jsonl for the full metadata attempts including bad guesses, 404s and blocked requests. Only positively identified upstream URLs in locks/external.json are used by the class loader. No code from OSR/Water-Filling or any AGPL implementation is used. Missing permissions never authorize another mirror.

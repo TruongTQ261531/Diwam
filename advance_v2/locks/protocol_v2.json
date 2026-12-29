@@ -1,0 +1,20 @@
+{
+  "base": "6c600f65048b250f6d2c3e05b7ad86b59ee82843",
+  "name": "RG-DIPR v2",
+  "scope": "Noncommercial internal data. Public source and metrics only. No human labels.",
+  "revision": "94165eab2ea24bd9c4b533f1847c4450fc5ef378",
+  "prior_panels": "Keep all original 128 outside selection, including old train. Never predict A or B. Regression uses old replay only.",
+  "groups": "Merge archival group and suspect links, exact image hashes, rotational pHash Hamming <=6 or layout >0.90 and SIFT proposals (at least 12 inliers and 6% convex hull on both images). Quarantine full cross-linked groups. Order remaining group hashes with salt RG-v2, nearest cumulative 80% TRAIN. No visual access to official test.",
+  "synth": {"val":2400,"test":2600,"languages":["EN","ZH"],"fields_per_page":20,"levels":[0,1,2,3,4,5],"cer_levels":[3,4,5],"seed":710291,"clean_reference":"Unicode from generator, NFC collapse spaces, delete spaces in ZH. EN whitespace WER, ZH CER only. Eligible clean fields are correctly recognized prior to restoration."},
+  "readers":["PP-OCRv5_mobile_rec","Tesseract 5.5.0"],
+  "clean_gate":{"min_character_accuracy_each_language":0.95,"min_exact_each_reader":2000,"per_engine":true,"source":"synthetic VAL only"},
+  "real_anchors":"Frozen horizontal candidate boxes from clean references only. Both recognizers at confidence >=0.90 PP and >=75 Tesseract, nonempty. Same boxes for every method. Separate per-reader reference output. Retain all rejected counts.",
+  "seeds":[20261228,20261229,20261230],
+  "cpu_plan":{"epochs":1,"patch":128,"batch":4,"schedule":"AdamW cosine 0.0004 to 0.00004, one random same-location crop per fresh train page per epoch, paired flips. Monitor full step CPU. Global CPU training limit 4 core-hours. Do not commit to an incomplete train run as a baseline.","model_meter_cap_s":14400,"resolution":"1024 long edge VAL. Native full page required for confirmation. Time full-page passes at 1024 and 2048 long edge. No upscaling claims."},
+  "method":{"min_M":0.35,"max_S":0.60,"identity_probability":0.18,"loss_weights":[0.15,0.03,0.2,1.0],"residual_cap":0.06,"residual_penalty":0.08,"cell":8,"kappa":[32,64],"tau":[-1,0.04,0.12,0.28,0.60],"tau_max_psnr":"max VAL PSNR at same kappa as safe mode","tau_safe":"maximize weaker reader's level 3-5 exact CER reduction subject to both CP bounds, then PSNR, then lower tau. If none feasible no safety mode."},
+  "evidence":"One family of diagnostic comparisons on VAL. Repeats average seeds per document before 10000 paired percentile resamples. CP95 one-sided per engine, per seed, no pooling. Never count levels as independent.",
+  "gate1":"Complete fresh DocHighlight training manifest, zero detected leakage edges and both clean reader checks. External datasets are independently tracked. Missing SD7K prevents final freeze.",
+  "pivot":"Only full validated baselines enter comparisons. Main requires +/−0.20 dB parity or better, efficient Pareto lead. Wrapper if NAFNet or Restormer leads by >0.20 dB with 1500+ fit pairs. Else inconclusive.",
+  "confirmation":{"psnr_r4_min":0.5,"psnr_r4_lower_gt":0,"sota_tolerance_db":0.2,"ssim_lower_min":-0.001,"lpips_max_delta":0,"exact_cer_reduction_pp":1.0,"cer_lower_gt":0,"proxy":"Positive lower bound and fewer new empties for one reader, no regression on either metric for the other","clean_cp_max":0.005,"clean_n_min":2000,"real_proxy_clean_upper_vs_combined_clahe_lt":0,"proxy_clean_input_tolerance_pp":0.5,"report_cost":true,"holm_for_secondary_confirmation":true},
+  "gate4":"All eligible full-scale datasets and external counterparts, three seeds, valid licenses, both readers, complete freeze and supported pivot. One exclusive receipt before any TEST access. No post-test tuning."
+}

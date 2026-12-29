@@ -1,0 +1,43 @@
+Cross-cohort link and session fixtures passed. Both pending forms rejected.
+Annotation form checks passed
+Processed 38 arm-seed records and 374 matched contrasts
+Originally exact control fields 28 Optimistic iid one-sided 95% upper risk for zero events 0.101466
+Supplementary break counts, never a replacement for paired document bootstrap
+Exact decompositions of paired macro-CER changes 129
+{
+  "phase": "New development after R3",
+  "configurations": [
+    "plain",
+    "context",
+    "envelope",
+    "field",
+    "scale_plain",
+    "scale_context"
+  ],
+  "official_test_scores": 0,
+  "fitted_states": 16,
+  "screened_arm_seeds": 32,
+  "pages": 768,
+  "cpu_s": {
+    "fit_s": 1080.749886888,
+    "screen_s": 4501.950968717,
+    "metric_s": 4375.547797763,
+    "synthetic_s": 215.32791876900004,
+    "numeric_s": 186.86026394799995
+  },
+  "recorded_core_hours": 2.8778991211347225,
+  "machine": "CPU only, VM quota 4 cores / 32 GiB RAM. No purchased compute or remote OCR.",
+  "scope": "Processing times within fit and page tasks. Excludes preprocessing, network, shell, startup, most QA, idle, prior phase. R6 supplementary common costs allocated equally. Not an overall VM bill.",
+  "cpu_limit_core_hours": 4,
+  "elapsed_gpu_hours": 0,
+  "download_bytes": 981079486
+}
+256 TRAIN assets, 130 HTTP 206 responses, 981079486 bytes, 8128 content pairs, 3 flags. No test assets.
+Registration on fit only. Held-track median before/after 0.32664 0.15012
+Complete CNN training runs 13 with checked schedule hashes
+32 independent SSIM comparisons on 1036 and 168 additional PSNR checks
+Every completed screen has full native SSIM and 78 field outcomes
+Independent paired mean and interval checks 256
+Evidence links 20 Native arms 20 Test sealed
+Internal status regenerated. Official test remains sealed.
+Derived reports, seed effects, document bootstrap, claims and checksums match. No private input or inference.

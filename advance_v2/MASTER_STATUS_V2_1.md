@@ -1,6 +1,6 @@
 # DiWaM 2.1 · Kết quả phát triển
 
-Ảnh chụp tiến độ 2026-12-30T02:23:36.891943+00:00. Mã protocol SHA-256 `97325ee4d799b04d2817d661c93697c191887544755ec88cbc7115a297176886`.
+Ảnh chụp tiến độ 2026-12-30T03:01:24.845555+00:00. Mã protocol SHA-256 `97325ee4d799b04d2817d661c93697c191887544755ec88cbc7115a297176886`.
 
 **HOLD.** Chưa có bằng chứng để kết luận dương. DocHighlight TEST 0/500 cặp và SynthText-Illum TEST 0/2.600 ô. Chưa chọn τ. NAFNet CPU dừng ở bước 150/311. Smoke test chỉ dùng tensor ngẫu nhiên.
 
@@ -19,23 +19,23 @@ Trung bình đều theo 303 nhóm sau khi tính trung bình các trang cùng nh�
 | R4 | 20261228 | 311 | 23.824964 | 0.894305 |
 | R6 | 20261228 | 311 | 24.971494 | 0.893863 |
 | R6Combined | 20261228 | 311 | 25.047471 | 0.897776 |
-| M1 | 20261228 | 196 | — | — |
-| M2 | 20261228 | 196 | — | — |
-| M3 | 20261228 | 196 | — | — |
+| M1 | 20261228 | 311 | 24.956980 | 0.893156 |
+| M2 | 20261228 | 311 | 25.035214 | 0.899658 |
+| M3 | 20261228 | 311 | 25.039878 | 0.899571 |
 | M4 | 20261228 | 311 | 24.737369 | 0.901026 |
-| R4 | 20261229 | 0 | — | — |
-| R6 | 20261229 | 0 | — | — |
+| R4 | 20261229 | 311 | 23.808855 | 0.894940 |
+| R6 | 20261229 | 311 | 24.974487 | 0.893879 |
 | R6Combined | 20261229 | 311 | 25.051844 | 0.897818 |
-| M1 | 20261229 | 0 | — | — |
-| M2 | 20261229 | 0 | — | — |
-| M3 | 20261229 | 0 | — | — |
+| M1 | 20261229 | 311 | 24.965626 | 0.893253 |
+| M2 | 20261229 | 311 | 25.046490 | 0.899826 |
+| M3 | 20261229 | 311 | 25.051654 | 0.899747 |
 | M4 | 20261229 | 311 | 24.816547 | 0.900365 |
-| R4 | 20261230 | 0 | — | — |
-| R6 | 20261230 | 0 | — | — |
+| R4 | 20261230 | 106 | — | — |
+| R6 | 20261230 | 106 | — | — |
 | R6Combined | 20261230 | 311 | 25.076252 | 0.897938 |
-| M1 | 20261230 | 0 | — | — |
-| M2 | 20261230 | 0 | — | — |
-| M3 | 20261230 | 0 | — | — |
+| M1 | 20261230 | 106 | — | — |
+| M2 | 20261230 | 106 | — | — |
+| M3 | 20261230 | 106 | — | — |
 | M4 | 20261230 | 311 | 24.834075 | 0.900710 |
 
 ## M4 trừ R6Combined
@@ -74,11 +74,11 @@ VAL tổng hợp có 120 trang, 2.400 ô ở mỗi mức L0–L5. Tại L3, mỗ
 
 L0 Input có 2.074 ô đúng với PP và 2.376 ô đúng với Tess. Giới hạn 4 và 6 lỗi mới tương ứng. Dữ liệu cũ bất đối xứng chỉ có giá trị chẩn đoán. Xem [bảng chẩn đoán](logs/task1_ocr_diagnosis.md).
 
-LPIPS và chỉ số ảnh thật có 381 dòng trang × phương pháp × seed. Chỉ dùng làm bằng chứng về độ phủ khi còn thiếu trang.
+LPIPS và chỉ số ảnh thật có 935 dòng trang × phương pháp × seed. Chỉ dùng làm bằng chứng về độ phủ khi còn thiếu trang.
 
-Reference-Anchored Proxy-CER và Proxy Clean-Regression có 504 dòng ô × phương pháp × seed × bộ đọc. Đây là thước đo dựa trên tham chiếu OCR.
+Reference-Anchored Proxy-CER và Proxy Clean-Regression có 1284 dòng ô × phương pháp × seed × bộ đọc. Đây là thước đo dựa trên tham chiếu OCR.
 
-Exact OCR tổng hợp có 1042 dòng trang × mức × phương pháp × seed × bộ đọc. M4 seed đầu có 3/120 trang L0 PP.
+Exact OCR tổng hợp có 2458 dòng trang × mức × phương pháp × seed × bộ đọc. M4 seed đầu có 20/120 trang L0 PP.
 
 ## Còn phải làm
 

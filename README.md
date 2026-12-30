@@ -1,15 +1,17 @@
-# DiWaM v2 · RG-DIPR
+# DiWaM 2.1 · RG-DIPR
 
-The development branch starts at `6c600f6`. See the [Vietnamese status report](advance_v2/MASTER_STATUS_V2.md), [protocol](advance_v2/locks/protocol_v2.json), [evidence](advance_v2/CLAIM_EVIDENCE_MATRIX_V2.csv), [permissions](advance_v2/RIGHTS.md) and [attempt ledger](advance_v2/ALL_DEV_RUNS.csv). Previous work is documented in [DIWAM_STATUS.md](DIWAM_STATUS.md).
+Read the [Vietnamese progress report](advance_v2/MASTER_STATUS_V2_1.md), [locked protocol](advance_v2/locks/protocol_v2.1.json), [evidence matrix](advance_v2/CLAIM_EVIDENCE_MATRIX_V2_1.csv), [development ledger](advance_v2/ALL_DEV_RUNS.csv) and [RTX 3050 runbook](advance_v2/LOCAL_RTX3050_RUNBOOK.md).
 
-## Public statistical replay
+Only numerical evidence, code, locks and paper assets are public. DocHighlight is restricted to noncommercial research under the [rights register](advance_v2/RIGHTS.md). The private companion archive is supplied separately to the author. Historical v2.0 material is preserved at commit `acb21e3`. Legacy unversioned score files, the asymmetric diagnostic and papers under the old paths are separate from the v2.1 evidence under `advance_v2/metrics/lean`.
 
-Use CPython 3.12 on Linux, the versions in `advance_v2/replay_requirements.txt` and Matplotlib's bundled DejaVu fonts. Run `bash src/advance_v2_replay.sh` from a clean snapshot. It audits the manifests, checks the development gates, recomputes the numerical summaries, intervals, figures, tables and report, and compares SHA-256 before and after. There is no network or private image access in replay. SHA-256 covers this branch's research payload, excluding the manifest itself and inherited project files.
+## Reproduce the analysis
 
-## Private computation
+Use Python 3.12 and the packages in `advance_v2/replay_requirements.txt`. From a clean checkout run `bash src/advance_v2_replay.sh`. It verifies SHA-256 before and after the numerical replay, grouping, paired confidence intervals, the L0 exact-loss bounds and the scope of partial panels. It checks hashes of figures and model receipts. It does not download data, execute models, verify private weight bytes or evaluate TEST.
 
-In the original DiWaM environment, activate the existing virtual environment and run `bash src/queue_rgdipr.sh`. Set `DIWAM_V1` to the private sibling DiWaM folder if the default path differs. The default `RG_PRIVATE` is its `private/v2` folder. Acquisition and the private archive require the existing DiWaM V1 manifests, checked index, traineddata, RAR reader, SSIM extension and digital master package. This public release contains no such third-party assets. Do not route private files into this checkout.
+## Continue private development
 
-The queue uses the original CPU Torch 2.9.1, torchvision 0.24.1, einops 0.8.1, LPIPS 0.1.4, Tesseract 5.5, Poppler and the already provisioned DejaVu Sans and Noto CJK fonts. PaddleOCR 3.7.0 and PaddlePaddle 3.2.2 use a separate environment at `$RG_PRIVATE/ocr`. The hash-checked downloader reads only approved training ranges. Original third-party code and weights stay private. The last completed private page and optimizer state are reused.
+The existing Linux DiWaM workspace uses `DIWAM_V1` and `RG_PRIVATE` as described in the earlier archive. The retriable CPU queue is `bash src/queue_rgdipr.sh`. Start it only when existing workers have stopped. It reuses per-page numerical checkpoints and completed fits. To refresh a snapshot while workers run, use `python src/rg21_report.py` with the project environment active. Review the evidence and rebuild `SHA256SUMS` with `python src/rg21_audit.py --manifest` before release. Linux tasks never evaluate either holdout.
 
-Step 4 is a prerequisite check only in this release. There is no authorized SD7K image release available to this workspace and there is no qualified three-seed freeze. No path in this queue opens a TEST image. The publication assets show only available measurements and mark missing evidence explicitly.
+## Local confirmation
+
+Use the three steps in the runbook. The Windows coordinator verifies input hashes, fits three independent NAFNet models and re-evaluates VAL, including lightweight arms, to avoid mixing platforms when selecting thresholds. It fails closed if the safety, coverage or quality checks fail. Preserve the private one-shot receipt and do not create a fresh checkout or reset the private directory to repeat a consumed evaluation.

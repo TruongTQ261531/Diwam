@@ -1,7 +1,10 @@
 {
-  "status": "HOLD",
-  "seeds": [],
-  "datasets": [],
+  "datasets": [
+    "DocHighlight",
+    "SynthText-Illum-v2.1"
+  ],
   "hashes": {},
-  "reason": "No SD7K image rights or authorized data. No complete matched three-seed confirmatory freeze. No official TEST access."
+  "reason": "Local three-seed NAFNet and complete VAL receipts required",
+  "seeds": [],
+  "status": "HOLD"
 }

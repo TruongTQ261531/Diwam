@@ -1,0 +1,10 @@
+claim,state,evidence
+Val illumination symmetry,SUPPORTED,metrics/symmetry_L3.csv
+Three light fits,SUPPORTED,metrics/lean/checkpoints.csv
+CPU <800 ms at timing point,SUPPORTED,metrics/lean/latency.csv
+M4 versus R6Combined,"PSNR LOWER, SSIM HIGHER",metrics/lean/paired.csv
+Dual OCR and clean safety,PENDING,metrics/lean/ocr.csv
+Reference-Anchored Proxy-CER and Proxy Clean-Regression,PENDING,metrics/lean/real.csv
+NAFNet CPU smoke,SUPPORTED,logs/smoke21.json
+NAFNet CUDA and GPU runtime,UNTESTED,LOCAL_RTX3050_RUNBOOK.md
+Official confirmation,SEALED,locks/final_freeze.json

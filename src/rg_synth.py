@@ -79,3 +79,54 @@ def degrade(x,page,level):
 if __name__=='__main__':
     generate()
     for page in val():render(page)
+
+# v2.1 pairs share one draw. Their physical illumination fields are exact mirror images.
+def plan21(role):
+    check(role in ['VAL','TEST'])
+    n,offset=(120,0) if role=='VAL' else (130,120)
+    order=list(range(n));random.Random(710291+offset).shuffle(order)
+    result=[None]*n
+    for j,(a,b) in enumerate(zip(order[::2],order[1::2])):
+        for pos,flip in [(a,False),(b,True)]:
+            result[pos]=dict(page=pos,pair=j,field=a+offset,reflected=flip)
+    return result
+
+def balanced(y,item,level):
+    if not level:return y.copy()
+    if item['reflected']:
+        return cv.flip(degrade(cv.flip(y,1),item['field'],level),1)
+    return degrade(y,item['field'],level)
+
+def verify21():
+    roster=plan21('VAL');planes=[]
+    # Two constant reflectances let us recover M and S without using text.
+    for item in roster:
+        j=item['field'];rnd=np.random.default_rng(710291+j)
+        u,v=rnd.uniform(.22,.78,size=2).astype('float32')
+        yy,xx=np.mgrid[:CH*10,:CW*2].astype('float32');xx/=CW*2;yy/=CH*10
+        m=1-.53/(1+np.exp((xx+.20*yy-u)*24))
+        s=.58*np.exp(-((xx-1+u)**2+(yy-v)**2)/(2*np.float32(.22+.045*3)**2))
+        a=np.stack([m,s])
+        planes.append(a[:,:,::-1] if item['reflected'] else a)
+    result=[]
+    v=np.mean(planes,axis=0,dtype=np.float64)
+    for k,f in enumerate(['M','S']):
+        err=float(np.max(np.abs(v[k]-v[k,:,::-1])))
+        check(err<1e-12)
+        result.append(dict(plane=f,level=3,pages=120,original=60,reflected=60,
+            left=v[k,:,:CW].mean(),right=v[k,:,CW:].mean(),max_pair_mean_error=err))
+    save(T/'symmetry_L3.csv',result)
+    del planes
+    receipts=[]
+    for i,page in enumerate(val()):
+        y=render(page)
+        for level in range(6):
+            x=balanced(y,roster[i],level)
+            receipts.append(dict(**roster[i],level=level,sha=sha(x.tobytes())))
+    save(L/'synth_val_pixels.csv',receipts)
+    sheets=obj(L/'synthetic.json')['sheets']
+    lock(L/'synthetic_v2_1.json',dict(version='2.1',seed=710291,source=sheets,
+        generator=sha(__file__),rosters={k:plan21(k) for k in ('VAL','TEST')},
+        val_pixels=sha(L/'synth_val_pixels.csv'),symmetry=sha(T/'symmetry_L3.csv'),
+        test='catalogue only',inference_unit='matched illumination pair, also report page sensitivity'))
+    print(result)

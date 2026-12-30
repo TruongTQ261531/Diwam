@@ -1,0 +1,73 @@
+phase,arm,reader,seed,dataset,n,result,source
+reader,Input,PP,fixed,Synth VAL clean,2400,COMPLETE,metrics/clean_PP.csv
+reader,PP_no_oneDNN,PP,fixed,Synth VAL clean,120,STOPPED_TIMING,metrics/PP_initial_timing_only.csv
+optical QA,Input_L1,PP,710291,Synth VAL,2400,COMPLETE,metrics/optics_PP_1.csv
+optical QA,Input_L2,PP,710291,Synth VAL,2400,COMPLETE,metrics/optics_PP_2.csv
+optical QA,Input_L3,PP,710291,Synth VAL,2400,COMPLETE,metrics/optics_PP_3.csv
+optical QA,Input_L4,PP,710291,Synth VAL,2400,COMPLETE,metrics/optics_PP_4.csv
+optical QA,Input_L5,PP,710291,Synth VAL,2400,COMPLETE,metrics/optics_PP_5.csv
+reader,Input,Tess,fixed,Synth VAL clean,2400,COMPLETE,metrics/clean_Tess.csv
+optical QA,Input_L1,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_1.csv
+optical QA,Input_L2,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_2.csv
+optical QA,Input_L3,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_3.csv
+optical QA,Input_L4,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_4.csv
+optical QA,Input_L5,Tess,710291,Synth VAL,2400,COMPLETE,metrics/optics_Tess_5.csv
+fixture,M5,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
+fixture,NAFNet,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
+fixture,Restormer,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
+fixture,ShadowRefiner,,20261228,constant tensor,1,FORWARD_ONLY,logs/fixture_cost.csv
+fit,M1,,20261228,DocHighlight TRAIN,311,COMPLETE,logs/training.jsonl
+fit,M2,,20261228,DocHighlight TRAIN,311,COMPLETE,logs/training.jsonl
+fit,M3,,20261228,DocHighlight TRAIN,311,COMPLETE,logs/training.jsonl
+fit,M4,,20261228,DocHighlight TRAIN,311,COMPLETE,logs/training.jsonl
+fit,R4,,20261228,DocHighlight TRAIN,311,COMPLETE,logs/training.jsonl
+fit,R6,,20261228,DocHighlight TRAIN,1242,COMPLETE,logs/training.jsonl
+fit,Restormer,,20261228,DocHighlight TRAIN,0,FORWARD_ESTIMATE_EXCEEDS_CAP,logs/training.jsonl
+fit,ShadowRefiner,,20261228,DocHighlight TRAIN,0,FORWARD_ESTIMATE_EXCEEDS_CAP,logs/training.jsonl
+post hoc optical diagnosis,Input_reflected_L3,Tess,710291,Synth VAL,2400,COMPLETE_NO_SELECTION,metrics/reflected_Tess_3.csv
+image diagnostic,BackgroundDivision,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_BackgroundDivision_20261228.csv
+image diagnostic,CLAHE,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_CLAHE_20261228.csv
+image diagnostic,Input,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_Input_20261228.csv
+image diagnostic,LocalContrast,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_LocalContrast_20261228.csv
+image diagnostic,M1,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_M1_20261228.csv
+image diagnostic,M2,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_M2_20261228.csv
+image diagnostic,M3,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_M3_20261228.csv
+image diagnostic,M4,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_M4_20261228.csv
+image diagnostic,R4,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_R4_20261228.csv
+image diagnostic,R6Combined,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_R6Combined_20261228.csv
+image diagnostic,R6,,20261228,DocHighlight VAL,311,PSNR_SSIM_ONLY,metrics/image_R6_20261228.csv
+validation,Input,PP,20261228,Synth VAL,2074,EXACT_COMPLETE,metrics/exact_summary.csv
+validation,Input,Tess,20261228,Synth VAL,2376,EXACT_COMPLETE,metrics/exact_summary.csv
+latency,BackgroundDivision,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_BackgroundDivision_20261228.csv
+latency,BackgroundDivision,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_BackgroundDivision_20261228.csv
+latency,CLAHE,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_CLAHE_20261228.csv
+latency,CLAHE,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_CLAHE_20261228.csv
+latency,Input,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_Input_20261228.csv
+latency,Input,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_Input_20261228.csv
+latency,LocalContrast,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_LocalContrast_20261228.csv
+latency,LocalContrast,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_LocalContrast_20261228.csv
+latency,M1,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_M1_20261228.csv
+latency,M1,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_M1_20261228.csv
+latency,M2,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_M2_20261228.csv
+latency,M2,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_M2_20261228.csv
+latency,M3,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_M3_20261228.csv
+latency,M3,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_M3_20261228.csv
+latency,R4,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_R4_20261228.csv
+latency,R4,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_R4_20261228.csv
+latency,R6Combined,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_R6Combined_20261228.csv
+latency,R6Combined,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_R6Combined_20261228.csv
+latency,R6,,20261228,VAL 1024px,5,CPU_ONLY,metrics/bench_R6_20261228.csv
+latency,R6,,20261228,VAL 2048px,5,CPU_ONLY,metrics/bench_R6_20261228.csv
+fit,NAFNet,,20261228,DocHighlight TRAIN,50,PARTIAL_NO_SCORE,metrics/loss_NAFNet_20261228.csv
+real,Input,both,20261228,DocHighlight VAL,62,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_-1,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_0.04,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_0.12,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_0.28,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_32_0.6,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_-1,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_0.04,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_0.12,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_0.28,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+image,M5_64_0.6,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+fit,NAFNet,,20261228,DocHighlight TRAIN,150,DEFERRED_TO_LOCAL_RTX3050,logs/model_cpu.csv

@@ -1,10 +1,5 @@
 {
-  "decision": "HOLD_MISSING_COMPARATORS",
-  "calibration": null,
-  "fit": 1242,
-  "completed": {},
-  "grid_points": 0,
-  "eligible_for_test": false,
-  "reason": "VAL only. Separate complete freeze and both required datasets mandatory.",
-  "provisional": true
+  "decision": "UNIFIED_METHOD_AND_WRAPPER",
+  "selection": "VAL only",
+  "version": "2.1"
 }

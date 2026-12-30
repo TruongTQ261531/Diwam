@@ -70,3 +70,462 @@ image,M5_64_0.04,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page check
 image,M5_64_0.12,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
 image,M5_64_0.28,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
 image,M5_64_0.6,,20261228,DocHighlight VAL,79,PARTIAL_PAGES_NO_SCORE,page checkpoints
+fit,NAFNet,,20261228,DocHighlight TRAIN,150,DEFERRED_TO_LOCAL_RTX3050,logs/model_cpu.csv
+v2.0 image,M5_32_-1,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_32_-1_20261228.csv
+v2.0 image,M5_32_0.04,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_32_0.04_20261228.csv
+v2.0 image,M5_32_0.12,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_32_0.12_20261228.csv
+v2.0 image,M5_32_0.28,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_32_0.28_20261228.csv
+v2.0 image,M5_32_0.6,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_32_0.6_20261228.csv
+v2.0 image,M5_64_-1,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_64_-1_20261228.csv
+v2.0 image,M5_64_0.04,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_64_0.04_20261228.csv
+v2.0 image,M5_64_0.12,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_64_0.12_20261228.csv
+v2.0 image,M5_64_0.28,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_64_0.28_20261228.csv
+v2.0 image,M5_64_0.6,,20261228,DocHighlight VAL,311,COMPLETE,metrics/image_M5_64_0.6_20261228.csv
+v2.0 real,Input,,20261228,DocHighlight VAL,311,COMPLETE,metrics/real_Input_20261228.csv
+v2.0 proxy,Input,,20261228,DocHighlight VAL,404,COMPLETE,metrics/proxy_Input_20261228.csv
+2.1 fit,R4,,20261228,DocHighlight TRAIN,1242,REUSED,metrics/lean/checkpoints.csv
+2.1 fit,R6,,20261228,DocHighlight TRAIN,1242,REUSED,metrics/lean/checkpoints.csv
+2.1 fit,M1-M4,,20261228,DocHighlight TRAIN,1242,COMPLETE,metrics/lean/checkpoints.csv
+2.1 fit,R4,,20261229,DocHighlight TRAIN,1242,COMPLETE,metrics/lean/checkpoints.csv
+2.1 fit,R6,,20261229,DocHighlight TRAIN,1242,COMPLETE,metrics/lean/checkpoints.csv
+2.1 fit,M1-M4,,20261229,DocHighlight TRAIN,1242,COMPLETE,metrics/lean/checkpoints.csv
+2.1 fit,R4,,20261230,DocHighlight TRAIN,1242,COMPLETE,metrics/lean/checkpoints.csv
+2.1 fit,R6,,20261230,DocHighlight TRAIN,1242,COMPLETE,metrics/lean/checkpoints.csv
+2.1 fit,M1-M4,,20261230,DocHighlight TRAIN,1242,COMPLETE,metrics/lean/checkpoints.csv
+2.1 image,Input,,20261228,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,CLAHE,,20261228,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,LocalContrast,,20261228,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,BackgroundDivision,,20261228,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,R4,,20261228,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,R6,,20261228,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,R6Combined,,20261228,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,M1,,20261228,DocHighlight VAL,196,PENDING,metrics/lean/images.csv
+2.1 image,M2,,20261228,DocHighlight VAL,196,PENDING,metrics/lean/images.csv
+2.1 image,M3,,20261228,DocHighlight VAL,196,PENDING,metrics/lean/images.csv
+2.1 image,M4,,20261228,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,R4,,20261229,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,R6,,20261229,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,R6Combined,,20261229,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,M1,,20261229,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,M2,,20261229,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,M3,,20261229,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,M4,,20261229,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,R4,,20261230,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,R6,,20261230,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,R6Combined,,20261230,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.1 image,M1,,20261230,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,M2,,20261230,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,M3,,20261230,DocHighlight VAL,0,PENDING,metrics/lean/images.csv
+2.1 image,M4,,20261230,DocHighlight VAL,311,COMPLETE,metrics/lean/images.csv
+2.0 diagnostic,Input,PP,20261228,Synth VAL L0,2400,PASS,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,CLAHE,PP,20261228,Synth VAL L0,500,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6Combined,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M4,PP,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_-1,PP,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.04,PP,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.12,PP,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.28,PP,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.6,PP,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_-1,PP,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.04,PP,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.12,PP,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.28,PP,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.6,PP,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_-1,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_-1,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.04,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.04,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.12,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.12,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.28,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.28,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.6,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.6,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_-1,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_-1,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.04,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.04,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.12,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.12,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.28,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.28,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.6,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.6,PP,20261228,Synth VAL L0,480,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,Input,Tess,20261228,Synth VAL L0,2400,PASS,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,CLAHE,Tess,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6,Tess,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6Combined,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M4,Tess,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_-1,Tess,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.04,Tess,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.12,Tess,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.28,Tess,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.6,Tess,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_-1,Tess,20261228,Synth VAL L0,1140,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.04,Tess,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.12,Tess,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.28,Tess,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.6,Tess,20261228,Synth VAL L0,1120,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_-1,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_-1,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.04,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.04,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.12,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.12,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.28,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.28,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.6,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.6,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_-1,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_-1,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.04,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.04,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.12,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.12,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.28,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.28,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.6,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.6,Tess,20261228,Synth VAL L0,1100,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,Input,PP,20261228,Synth VAL L3,2400,MEASURED,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,CLAHE,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6Combined,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M4,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_-1,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.04,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.12,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.28,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.6,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_-1,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.04,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.12,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.28,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.6,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_-1,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_-1,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.04,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.04,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.12,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.12,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.28,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.28,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.6,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.6,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_-1,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_-1,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.04,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.04,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.12,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.12,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.28,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.28,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.6,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.6,PP,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,Input,Tess,20261228,Synth VAL L3,2400,MEASURED,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,CLAHE,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6Combined,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M4,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_-1,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.04,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.12,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.28,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.6,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_-1,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.04,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.12,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.28,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.6,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_-1,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_-1,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.04,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.04,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.12,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.12,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.28,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.28,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.6,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.6,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_-1,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_-1,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.04,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.04,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.12,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.12,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.28,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.28,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.6,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.6,Tess,20261228,Synth VAL L3,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,Input,PP,20261228,Synth VAL L4,2400,MEASURED,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,CLAHE,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6Combined,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M4,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_-1,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.04,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.12,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.28,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.6,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_-1,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.04,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.12,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.28,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.6,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_-1,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_-1,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.04,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.04,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.12,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.12,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.28,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.28,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.6,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.6,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_-1,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_-1,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.04,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.04,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.12,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.12,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.28,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.28,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.6,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.6,PP,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,Input,Tess,20261228,Synth VAL L4,2400,MEASURED,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,CLAHE,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6Combined,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M4,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_-1,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.04,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.12,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.28,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.6,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_-1,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.04,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.12,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.28,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.6,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_-1,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_-1,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.04,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.04,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.12,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.12,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.28,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.28,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.6,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.6,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_-1,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_-1,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.04,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.04,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.12,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.12,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.28,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.28,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.6,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.6,Tess,20261228,Synth VAL L4,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,Input,PP,20261228,Synth VAL L5,2400,MEASURED,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,CLAHE,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6Combined,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M4,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_-1,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.04,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.12,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.28,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.6,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_-1,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.04,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.12,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.28,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.6,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_-1,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_-1,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.04,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.04,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.12,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.12,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.28,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.28,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.6,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.6,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_-1,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_-1,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.04,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.04,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.12,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.12,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.28,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.28,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.6,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.6,PP,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,Input,Tess,20261228,Synth VAL L5,2400,MEASURED,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,CLAHE,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,R6Combined,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M4,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_-1,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.04,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.12,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.28,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_32_0.6,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_-1,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.04,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.12,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.28,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,M5_64_0.6,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_-1,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_-1,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.04,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.04,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.12,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.12,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.28,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.28,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_32_0.6,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_32_0.6,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_-1,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_-1,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.04,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.04,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.12,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.12,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.28,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.28,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_R6Combined_64_0.6,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.0 diagnostic,wrap_CLAHE_64_0.6,Tess,20261228,Synth VAL L5,0,PENDING,metrics/pareto_val_diagnostic.csv
+2.1 real,BackgroundDivision,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 real,CLAHE,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 real,Input,,20261228,DocHighlight VAL,311,COMPLETE,metrics/lean/real.csv
+2.1 real,LocalContrast,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 real,M1,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 real,M2,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 real,M3,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 real,M4,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 real,R4,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 real,R6,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 real,R6Combined,,20261228,DocHighlight VAL,7,PARTIAL,metrics/lean/real.csv
+2.1 proxy,BackgroundDivision,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,BackgroundDivision,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,CLAHE,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,CLAHE,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,Input,PP,20261228,DocHighlight VAL,202,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,Input,Tess,20261228,DocHighlight VAL,202,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,LocalContrast,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,LocalContrast,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,M1,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,M1,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,M2,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,M2,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,M3,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,M3,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,M4,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,M4,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,R4,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,R4,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,R6,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,R6,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,R6Combined,PP,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 proxy,R6Combined,Tess,20261228,DocHighlight VAL,5,PARTIAL,metrics/lean/proxy.csv
+2.1 ocr,BackgroundDivision,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,BackgroundDivision,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_-1,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_-1,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_0.04,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_0.04,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_0.12,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_0.12,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_0.28,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_0.28,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_0.6,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_32_0.6,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_-1,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_-1,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_0.04,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_0.04,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_0.12,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_0.12,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_0.28,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_0.28,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_0.6,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,CLAHE+M5_64_0.6,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,PP,20261228,Synth 2.1 VAL L0,2400,COMPLETE,metrics/lean/ocr.csv
+2.1 ocr,Input,PP,20261228,Synth 2.1 VAL L1,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,PP,20261228,Synth 2.1 VAL L2,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,PP,20261228,Synth 2.1 VAL L3,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,PP,20261228,Synth 2.1 VAL L4,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,PP,20261228,Synth 2.1 VAL L5,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,Tess,20261228,Synth 2.1 VAL L0,2400,COMPLETE,metrics/lean/ocr.csv
+2.1 ocr,Input,Tess,20261228,Synth 2.1 VAL L1,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,Tess,20261228,Synth 2.1 VAL L2,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,Tess,20261228,Synth 2.1 VAL L3,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,Tess,20261228,Synth 2.1 VAL L4,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,Input,Tess,20261228,Synth 2.1 VAL L5,1200,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,LocalContrast,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,LocalContrast,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M1,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M1,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M2,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M2,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M3,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M3,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M4,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M4,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_-1,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_-1,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_0.04,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_0.04,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_0.12,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_0.12,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_0.28,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_0.28,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_0.6,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_32_0.6,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_-1,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_-1,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_0.04,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_0.04,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_0.12,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_0.12,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_0.28,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_0.28,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_0.6,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,M5_64_0.6,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R4,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R4,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined,PP,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined,Tess,20261228,Synth 2.1 VAL L0,60,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_-1,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_-1,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_0.04,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_0.04,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_0.12,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_0.12,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_0.28,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_0.28,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_0.6,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_32_0.6,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_-1,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_-1,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_0.04,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_0.04,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_0.12,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_0.12,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_0.28,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_0.28,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_0.6,PP,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 ocr,R6Combined+M5_64_0.6,Tess,20261228,Synth 2.1 VAL L0,40,PARTIAL,metrics/lean/ocr.csv
+2.1 latency 1T,M4,,20261228,DocHighlight VAL,5,COMPLETE,metrics/lean/latency.csv
+2.1 latency 1T,M5_32_0.12,,20261228,DocHighlight VAL,5,COMPLETE,metrics/lean/latency.csv
+2.1 latency 1T,R6Combined,,20261228,DocHighlight VAL,5,COMPLETE,metrics/lean/latency.csv
+2.1 latency 4T,M4,,20261228,DocHighlight VAL,5,COMPLETE,metrics/lean/latency.csv
+2.1 latency 4T,M5_32_0.12,,20261228,DocHighlight VAL,5,COMPLETE,metrics/lean/latency.csv
+2.1 latency 4T,R6Combined,,20261228,DocHighlight VAL,5,COMPLETE,metrics/lean/latency.csv
+2.1 smoke,NAFNet,,20261228,random CPU fixture,1,PASS,logs/smoke21.json

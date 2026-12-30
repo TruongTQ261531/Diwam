@@ -1,0 +1,2 @@
+Passed completeness, grouping, bootstrap and clean-loss boundary fixtures.
+Isolated author kit, 9 weight files, 120 clean VAL render hashes, 20 degraded VAL hashes and identity-gate fixtures passed.

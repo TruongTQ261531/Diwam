@@ -13,14 +13,14 @@ def counts(truth,pred,lang):
         we=LD.distance(t.split(),p.split()) if lang=='EN' else 0,blank=int(not p),exact=int(t==p))
 class Tess:
     def __init__(self):
-        self.lib=ct.CDLL(ctypes.util.find_library('tesseract'))
+        self.lib=ct.CDLL(os.getenv('RG_TESS_LIB') or ctypes.util.find_library('tesseract'))
         P,I,S=ct.c_void_p,ct.c_int,ct.c_char_p
         def hook(name,t,*args):
             h=getattr(self.lib,'Tess'+name);h.argtypes=args;h.restype=t;return h
         self.ptr={}
         for lang,code in [('EN','eng'),('ZH','chi_sim')]:
             t=hook('BaseAPICreate',P)()
-            check(hook('BaseAPIInit3',I,P,S,S)(t,os.fsencode(OLD/'private/real/tessdata'),code.encode())==0)
+            check(hook('BaseAPIInit3',I,P,S,S)(t,os.fsencode(os.getenv('RG_TESSDATA') or OLD/'private/real/tessdata'),code.encode())==0)
             hook('BaseAPISetPageSegMode',None,P,I)(t,7)
             self.ptr[lang]=t
         self.clear=hook('BaseAPIClearAdaptiveClassifier',None,P)
@@ -45,7 +45,7 @@ class Tess:
         for p in self.ptr.values():self.delete(p)
 class PP:
     def __init__(self):
-        self.worker=subprocess.Popen([str(V/'ocr/bin/python'),str(ROOT/'src/rg_pp.py')],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+        self.worker=subprocess.Popen([os.environ.get('RG_PP_PYTHON',str(V/'ocr/bin/python')),str(ROOT/'src/rg_pp.py')],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
         self.info=self.next();check(self.info['ready'])
     def next(self):
         while True:

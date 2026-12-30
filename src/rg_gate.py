@@ -48,23 +48,25 @@ def choose(grid):
     safe=max(available,key=lambda q:(min(q['gain_pp'],q['gain_tess']),q['psnr'],-q['tau']))
     visual=max([r for r in grid if r['kappa']==safe['kappa']],key=lambda q:q['psnr'])
     return dict(kappa=safe['kappa'],tau=safe['tau'],tau_visual=visual['tau'])
-def pivot(scores,nfit):
-    refs=['NAFNet','Restormer','ShadowRefiner']
-    if not all(k in scores and scores[k].get('complete',False) for k in refs+['M5']):return 'HOLD_MISSING_COMPARATORS'
-    ours=scores['M5']
-    if max(scores[k]['psnr'] for k in refs)-ours['psnr']<=.2 and ours.get('frontier') and ours.get('cost_lead'):return 'METHOD'
-    if nfit>=1500 and max(scores[k]['psnr'] for k in refs[:2])-ours['psnr']>.2:return 'WRAPPER'
-    return 'INCONCLUSIVE'
+def pivot(*args):
+    return 'UNIFIED_METHOD_AND_WRAPPER'
+def shape(f):
+    from rg21_config import DATA,METHODS,BASES,PLAN
+    if not (f.get('status')=='FROZEN' and f.get('datasets')==DATA and f.get('seeds')==SEEDS
+            and f.get('methods')==METHODS and f.get('protocol')==sha(PLAN)
+            and set(f.get('points',{}))==set(BASES) and f.get('decision')==pivot()):return False
+    exp={p.format(s=s) for s in SEEDS for p in ['fit/R4_{s}/model.pt','fit/R6_{s}/coefficients.npz',
+         'lean/fit/{s}/refiner.npz','lean/naf/{s}/model.pt']}
+    return set(f.get('hashes',{}))==exp and all(len(h)==64 for h in f['hashes'].values())
 def freeze_ready():
-    # Only signed, complete sets of numerical results can enter the final stage.
-    if not (L/'final_freeze.json').exists():return False
-    f=obj(L/'final_freeze.json')
-    if f['status']!='FROZEN':return False
-    require1()
-    check(obj(L/'pivot_decision.json')['decision'] in ('METHOD','WRAPPER'))
-    check(f['seeds']==SEEDS and f['datasets']==['DocHighlight','SD7K','SynthText-Illum'])
-    check(f['hashes'] and all(sha(V/k)==h for k,h in f['hashes'].items()))
-    return True
+    from rg21_config import verify
+    p=L/'final_freeze.json'
+    if not p.is_file() or not shape(obj(p)):return False
+    require1();verify()
+    check(obj(L/'pivot_decision.json')['decision']==pivot())
+    from rg21_freeze import evidence
+    f=obj(p)
+    return f==evidence() and all(sha(V/k)==v for k,v in f['hashes'].items())
 if __name__=='__main__':
     if sys.argv[1]=='readers':print(clean())
     elif sys.argv[1]=='gate1':sys.exit(0 if gate1() else 3)

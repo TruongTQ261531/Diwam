@@ -1,4 +1,4 @@
-from rg_arch import *
+from rg_arch_v20 import *
 import inspect
 torch.manual_seed(20261228);torch.set_num_threads(1)
 m=RGDIPR();n=sum(q.numel() for q in m.parameters());assert n<2_000_000

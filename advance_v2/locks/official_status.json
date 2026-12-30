@@ -1,9 +1,6 @@
 {
   "DocHighlight_test": 0,
-  "SD7K_test": 0,
-  "reason": "SD7K unavailable, incomplete matched freeze",
   "state": "SEALED",
   "synthetic_test": 0,
-  "test_access": false,
-  "zero_shot": 0
+  "test_access": false
 }

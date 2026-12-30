@@ -1,7 +1,7 @@
 """Full page inference; neither OCR nor reference labels are consumed here."""
 from rg_train import old,get,tensors,EXTERNAL
 from rg_base import *
-from rg_arch import wrapper
+from rg_arch_v20 import wrapper
 from functools import lru_cache
 import torch,cv2 as cv,numpy as np
 torch.set_num_threads(1);cv.setNumThreads(1)

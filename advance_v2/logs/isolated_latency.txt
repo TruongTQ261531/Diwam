@@ -1,0 +1,12 @@
+Wed Dec 30 02:09:35 UTC 2026
+    PID STAT CMD
+  56238 T    python -u src/rg21_diag.py PP
+  56239 T    python -u src/rg21_diag.py Tess
+  56241 Tl   python rg_pp.py
+  56735 T    python -u src/rg21_eval.py screen
+  56837 T    python -u -c from rg_train import fit_fast;fit_fast(20261229)
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+400000 100000
+{'M5_32_0.12': np.float64(251.606329), 'M4': np.float64(183.952282), 'R6Combined': np.float64(197.20935899999998)}
+{'M4': np.float64(272.370393), 'M5_32_0.12': np.float64(340.34137599999997), 'R6Combined': np.float64(249.233456)}
+Wed Dec 30 02:10:16 UTC 2026

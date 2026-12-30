@@ -15,13 +15,13 @@ def read(p):
     with open(p,encoding='utf8',newline='') as f:return list(csv.DictReader(f))
 def save(p,z):
     tmp=p.with_suffix(p.suffix+'.new')
-    with tmp.open('w',newline='') as f:
+    with tmp.open('w',encoding='utf8',newline='') as f:
         w=csv.DictWriter(f,list(z[0]),lineterminator='\n');w.writeheader();w.writerows(z)
     os.replace(tmp,p)
-def obj(p):return json.loads(p.read_text())
+def obj(p):return json.loads(p.read_text(encoding='utf8'))
 def lock(f,z):
     if f.exists():check(obj(f)==z,str(f)+' lock mismatch');return
-    with open(f,'x') as out:out.write(json.dumps(z,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+    with open(f,'x',encoding='utf8',newline='\n') as out:out.write(json.dumps(z,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
 def log(f,z):
     with open(f,'a') as out:out.write(json.dumps(dict(utc=stamp(),**z))+'\n')
 def legacy():

@@ -1,0 +1,112 @@
+{
+  "base": "acb21e3acb64204f3c49b2ec0ea24a5fcdcf0beb",
+  "confirmation": {
+    "cer_lower_gt": 0,
+    "clean_cp_max": 0.005,
+    "clean_n_min": 2000,
+    "exact_cer_reduction_pp": 1.0,
+    "holm_for_secondary_confirmation": true,
+    "lpips_max_delta": 0,
+    "proxy": "Positive lower bound and fewer new empties for one reader, no regression on either metric for the other",
+    "proxy_clean_input_tolerance_pp": 0.5,
+    "psnr_r4_lower_gt": 0,
+    "psnr_r4_min": 0.5,
+    "real_proxy_clean_upper_vs_combined_clahe_lt": 0,
+    "report_cost": true,
+    "sota_tolerance_db": 0.2,
+    "ssim_lower_min": -0.001
+  },
+  "cpu_handoff": "48102ca6ed7c09a3379a031bf3db96b67d19cdc31b25f8ab0d344c80e6deb250",
+  "cpu_training_cap": 14400,
+  "datasets": [
+    "DocHighlight",
+    "SynthText-Illum-v2.1"
+  ],
+  "decision": "UNIFIED_METHOD_AND_WRAPPER",
+  "methods": [
+    "Input",
+    "CLAHE",
+    "LocalContrast",
+    "BackgroundDivision",
+    "R4",
+    "R6",
+    "R6Combined",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "NAFNet",
+    "CLAHE+M5",
+    "R6Combined+M5",
+    "NAFNet+M5"
+  ],
+  "naf": {
+    "accum": 4,
+    "batch": 2,
+    "crops": 2,
+    "epochs": 30,
+    "eta_min": 4e-05,
+    "fallback": "batch 1 accumulation 8",
+    "lr": 0.0004,
+    "mode": "FP16 AdamW cosine",
+    "patch": 256,
+    "width": 32
+  },
+  "readers": [
+    "PP-OCRv5 mobile 3.7.0",
+    "Tesseract 5.5.0"
+  ],
+  "refinement": {
+    "activation": "bounded additive RGB residual",
+    "branch": "half-scale luminance Sobel and dark envelope",
+    "epochs": 10,
+    "grid": 128,
+    "identity": "zero first 3 epochs then linear to .15",
+    "locations_per_page": 128,
+    "p_id": 0.12
+  },
+  "revision": "94165eab2ea24bd9c4b533f1847c4450fc5ef378",
+  "seeds": [
+    20261228,
+    20261229,
+    20261230
+  ],
+  "selection": {
+    "kappa": [
+      32,
+      64
+    ],
+    "levels": [
+      3,
+      4,
+      5
+    ],
+    "max_cp": 0.005,
+    "min_n": 2000,
+    "rule": "For each family use a common point feasible on both readers in every seed. Maximize worst reader mean CER recovery, then PSNR then lower tau, then lower kappa. No fallback.",
+    "tau": [
+      -1,
+      0.04,
+      0.12,
+      0.28,
+      0.6
+    ]
+  },
+  "source": {
+    "rg21_port.py": "cd9f67a8cf77fc6d21afe4bc8b0ed2f87e692173c9bf961b5e4a8576bfaa353f",
+    "rg_arch.py": "50ae9436d46152de3c957c1962fa033c5d0491ca1274c5816d8f65f40db0fdbd",
+    "rg_synth.py": "bcdedf822271f04c0dfc212cffd119a6496bcc36efd0a7d430e941f9c7738e83"
+  },
+  "split": "c3bf28a3f7b5756ac3f707c5316c441a8b2fb06a9b98b89e168758b0d602acae",
+  "stats": "10000 paired bootstrap resamples, seeds averaged within groups. Synthetic mirrored pairs form blocks. Exact one-sided CP95 per seed/reader. English whitespace WER only.",
+  "synthetic": "6180cc7feedf4326412c3ab1a85d93ab350c1b39441693db971b9d31c41a6f1b",
+  "target": {
+    "latency_ms_lt": 800,
+    "psnr_min": 25.05,
+    "psnr_vs_R6Combined_min": 0,
+    "ssim_gain_ci_lower_gt": 0
+  },
+  "test": "Local Windows RTX 3050 only. Single exclusive receipt after verified freeze. No retuning.",
+  "version": "2.1"
+}

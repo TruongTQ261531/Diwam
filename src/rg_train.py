@@ -2,11 +2,11 @@
 from rg_input import *
 from rg_gate import require1
 from rg_external import build
-from rg_arch import RGDIPR,objective
+from rg_arch_v20 import RGDIPR,objective
 import torch,random,math,gc
 torch.set_num_threads(1)
 SEED0=SEEDS[0]
-EXTERNAL=['NAFNet','Restormer','ShadowRefiner']
+EXTERNAL=['NAFNet']
 FITS=['R6','R4','M1','M2','M3','M4']+EXTERNAL
 @lru_cache(None)
 def old():
@@ -91,6 +91,7 @@ def cost(net,arm,batch):
     pred,aux=net(a,dual=k>=2)
     return objective(pred,b,aux,k,idx)
 def train(arm,seed):
+    check(arm in ('R4','R6'), 'v2.1 CPU training restricted to R4, R6 and the separate fast refiner')
     require1();check(arm in FITS and seed in SEEDS)
     d=folder(arm,seed)
     if (d/'done.json').is_file():return
@@ -160,3 +161,67 @@ def train(arm,seed):
     p=d/'model.pt';torch.save(net.state_dict(),p);record(d,prior+time.process_time()-started)
     receipt(arm,seed,'COMPLETE',d,steps=ticks,schedule=plan,params=sum(v.numel() for v in net.parameters()),weights=sha(p))
 if __name__=='__main__':train(sys.argv[1],int(sys.argv[2]))
+
+def fit_fast(seed):
+    """Per-page full-grid samples. Fit four nested arms with shared draws."""
+    from rg_arch import features,offset
+    from rg21_config import verify,work
+    verify()
+    f=work/'fit'/str(seed);f.mkdir(parents=True,exist_ok=True)
+    if (f/'done.json').exists():return
+    meter=f/'meter.json';prior=obj(meter)['core_seconds'] if meter.exists() else 0
+    start=time.process_time()
+    def bill():
+        sec=prior+time.process_time()-start
+        record(f,sec)
+        check(total()+sum(obj(p)['core_seconds'] for p in (work/'fit').glob('*/meter.json'))<14400,'training budget')
+        return sec
+    ridge_model=get('R6',seed)
+    rng=np.random.default_rng(seed);samples=[];hashes=obj(V/'ridge_grid_hashes.json')
+    for j,doc in enumerate(ids('TRAIN')):
+        path=V/'ridge_grid'/f'{doc}.npz';check(sha(path)==hashes[doc])
+        with np.load(path,allow_pickle=False) as raw:x,y=raw['x'],raw['y']
+        target=cv.resize(y,(128,128)).astype('float32')/255.
+        pair=[]
+        ix=rng.choice(128*128,128,replace=False)
+        for a in [x,y]:
+            z,r,u,contrast=features(a,offset(a,ridge_model))
+            vals=[item.reshape(128*128,-1)[ix] for item in [z,u-r-target[:,:,:3],contrast,target[:,:,4]-target[:,:,3],r.mean(2)]]
+            pair.append(np.column_stack(vals))
+        samples.append(np.stack(pair))
+        if j%50==0:print('grid',j,bill(),flush=True)
+    sample=torch.from_numpy(np.stack(samples));del samples
+    epochs=10;trace=[];final={}
+    # Vectorized arms have separate moments, weights and losses.
+    w=torch.zeros((4,16,3),requires_grad=True)
+    opt=torch.optim.AdamW([w],lr=.002,weight_decay=.002,foreach=False)
+    sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs,eta_min=.00008)
+    for e in range(epochs):
+        ids_order=rng.permutation(len(sample))
+        n_id=0
+        lam=.15*max(0,(e+1-3)/7)
+        for a in range(0,len(sample),48):
+            ix=ids_order[a:a+48]
+            flags=torch.tensor(rng.random(len(ix))<.12)
+            n_id+=int(flags.sum())
+            z=sample[ix,0].unsqueeze(0).expand(4,-1,-1,-1).clone()
+            z[3,flags]=sample[ix,1][flags]
+            x=z[:,:,:,:15]
+            correction=torch.bmm(x.flatten(1,2),w[:,:15]).clamp(-.06,.06).reshape(4,len(ix),128,3)
+            err=z[:,:,:,15:18]-correction
+            loss=err.square().mean((2,3))+0.03*err.abs().mean((2,3))
+            before,after,veil=z[:,:,:,18],z[:,:,:,19],z[:,:,:,20]
+            contrast=before*(1+((veil-.025)*1.7).clamp(0,.30)*(1+w[:,15,0,None,None]))
+            floor=((after.abs()-contrast.abs()).relu()*(after.abs()>.08)).mean(-1)
+            visual=loss[:3].mean(-1)
+            deg=loss[3,~flags].mean()+.02*floor[3,~flags].mean()
+            identity=err[3,flags].abs().mean() if flags.any() else 0.
+            cost=visual.sum()+.02*floor[2].mean()+deg+lam*identity
+            opt.zero_grad();cost.backward();opt.step()
+            with torch.no_grad():w[:,15].clamp_(-.15,.15)
+        sched.step();check(torch.isfinite(w).all())
+        trace.append(dict(seed=seed,epoch=e+1,lambda_id=lam,identities=n_id,pages=len(sample),last_batch_loss=float(cost.detach())))
+        save(T/f'lean/fit_{seed}.csv',trace);print('epoch',e+1,bill(),flush=True)
+    p=f/'refiner.npz'
+    np.savez(p,**{f'M{i+1}':q for i,q in enumerate(w.detach().numpy())})
+    lock(f/'done.json',dict(seed=seed,protocol=sha(L/'protocol_v2.1.json'),weights=sha(p),ridge=sha(folder('R6',seed)/'coefficients.npz'),cpu_s=bill(),epochs=epochs))

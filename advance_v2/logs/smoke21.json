@@ -1,0 +1,1 @@
+{"status": "PASS", "device": "CPU", "steps": 1, "width": 32, "parameters": 29159715, "patch": 32, "loss": 0.349826842546463, "resume_equal": true, "incomplete_freeze_rejected": true, "windows_cuda_executed": false, "protocol": "97325ee4d799b04d2817d661c93697c191887544755ec88cbc7115a297176886"}
